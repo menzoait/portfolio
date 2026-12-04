@@ -2883,6 +2883,76 @@ details[open] .chevron {
   }
 }
 
+/* ===================== Ateliers pratiques (année 1) ===================== */
+.ateliers-bloc {
+  margin-top: 2.75rem;
+}
+
+.ateliers-bloc h3 {
+  font-size: 1.125rem;
+  font-weight: 750;
+}
+
+.ateliers-intro {
+  margin: 0.3rem 0 1rem;
+  color: var(--texte-doux);
+}
+
+.ateliers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atelier {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  background: var(--creux);
+}
+
+.atelier .flux-noeud {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  box-shadow: 0 0 0 3px rgb(79 140 240 / 0.08);
+}
+
+.atelier-texte {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.atelier-texte small {
+  color: var(--texte-doux);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.atelier-texte strong {
+  font-weight: 700;
+}
+
+.atelier-etat {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ============================ Projets ============================ */
 /* Chaque projet ressemble à une petite fenêtre de navigateur */
 .projets {

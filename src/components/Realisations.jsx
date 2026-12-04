@@ -1,4 +1,4 @@
-import { formation } from '../data.js'
+import { ateliers, formation } from '../data.js'
 import { trouverCompetence } from './outils.js'
 import Icone from './Icone.jsx'
 import FilAriane from './FilAriane.jsx'
@@ -34,6 +34,33 @@ export default function Realisations({ annee = 1 }) {
           </ul>
         ) : (
           <p className="vide">{infos?.aVenir || 'Réalisations à venir.'}</p>
+        )}
+
+        {annee === 1 && ateliers.length > 0 && (
+          <div className="ateliers-bloc">
+            <h3>Ateliers pratiques</h3>
+            <p className="ateliers-intro">
+              En plus des RP, des parcours guidés validés étape par étape.
+            </p>
+            <ul className="ateliers">
+              {ateliers.map((a) => (
+                <li className="atelier" key={a.titre}>
+                  <span className="flux-noeud" aria-hidden="true">
+                    <Icone nom={a.icone} taille={20} />
+                  </span>
+                  <span className="atelier-texte">
+                    <small>{a.type}</small>
+                    <strong>{a.titre}</strong>
+                  </span>
+                  <span className="atelier-etat">
+                    <span className="maq-led" aria-hidden="true" />
+                    {a.niveaux}/{a.niveaux}
+                    <span className="sr-only"> étapes validées</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
     </section>

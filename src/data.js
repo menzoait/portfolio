@@ -464,6 +464,20 @@ export const realisations = [
     outils: ["React", "Vite", "Firebase Hosting"],
     lien: "",
   },
+  {
+    code: "E6",
+    titre: "Projet en équipe : Proxmox et réseau physique",
+    icone: "virtualisation",
+    cadre: "formation",
+    contexte: "Épreuve E6, projet en équipe de trois",
+    date: "Novembre 2026",
+    description:
+      "Sur du vrai matériel, dans la baie de la classe : chaque équipe a son hyperviseur et deux switchs. Nous nous sommes réparti les missions et avons terminé les deux premières : la mise en place de Proxmox et de l'infrastructure physique, puis le réseau avec les VLAN, l'agrégation de liens (LACP) et le DHCP.",
+    competences: ["projet", "patrimoine", "service"],
+    machines: [],
+    outils: ["Proxmox VE", "VLAN", "LACP", "DHCP"],
+    lien: "",
+  },
   // ----- Missions en entreprise, 1re année (Conseil départemental du Val-d'Oise) -----
   //   objectif : le but de la mission
   //   etapes   : ce que tu as fait, dans l'ordre
@@ -711,6 +725,17 @@ export const experiences = [
     description:
       "Archivage et numérisation des dossiers étudiants, maintenance de la connexion Wi-Fi des chambres et inventaire des produits chimiques.",
   },
+];
+
+// Les ateliers pratiques validés sur la plateforme de la formation (parcours guidés).
+// Ils s'affichent sous les réalisations de l'année 1. niveaux = nombre d'étapes validées.
+export const ateliers = [
+  { titre: "Switch : les bases", type: "Réseau", niveaux: 4, icone: "reseau" },
+  { titre: "VLAN et routage", type: "Réseau", niveaux: 5, icone: "annuaire" },
+  { titre: "ACL", type: "Réseau", niveaux: 4, icone: "filtre" },
+  { titre: "Dépannage et missions", type: "Réseau", niveaux: 6, icone: "recherche" },
+  { titre: "Proxmox", type: "Virtualisation", niveaux: 14, icone: "virtualisation" },
+  { titre: "Monter un PC", type: "Matériel", niveaux: 6, icone: "puce" },
 ];
 
 // Tes projets web (dépôt GitHub tp-git-bts-sio, publiés avec GitHub Pages).
