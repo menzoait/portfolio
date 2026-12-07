@@ -13,9 +13,11 @@ export const profil = {
   prenom: "Menzo",
   nom: "Ait Tahar",
   titre: "Étudiant en BTS SIO, option SISR, à l'ENSITECH de Cergy",
-  // La grande phrase de la page d'accueil (une ou deux phrases maximum).
-  accroche:
-    "Je prépare le BTS SIO option SISR en alternance, entre le support informatique des collèges du Val-d'Oise et ma propre infrastructure de test.",
+  // La grande phrase de la page d'accueil : courte, elle se lit d'un coup d'œil.
+  accroche: "Futur technicien systèmes et réseaux, en alternance.",
+  // Le paragraphe juste en dessous, pour en dire un peu plus.
+  intro:
+    "Je prépare le BTS SIO option SISR à l'ENSITECH de Cergy. En entreprise, j'assure le support informatique des collèges du Val-d'Oise. En formation, je construis ma propre infrastructure de test, du pare-feu à la sauvegarde.",
   // Le paragraphe sous la phrase (réécris-le avec tes mots si tu veux).
   presentation:
     "Au Conseil départemental du Val-d'Oise, je prépare et déploie les postes, je configure switchs, imprimantes et iPad, et je traite les tickets des utilisateurs. En formation, je construis sous VirtualBox une infrastructure complète : deux pfSense en haute disponibilité, Active Directory, un site web en HTTPS, la supervision avec Zabbix et la gestion de parc avec GLPI.",
@@ -44,24 +46,58 @@ export const formation = {
     { annee: 1, titre: "Année 1", periode: "2026-2027", aVenir: "" },
     { annee: 2, titre: "Année 2", periode: "2027-2028", aVenir: "Réalisations à partir de septembre 2027." },
   ],
+  // Les épreuves professionnelles du diplôme (page « Le BTS SIO »).
+  // "vers" : la page du portfolio qui sert à préparer l'épreuve.
+  epreuves: [
+    {
+      code: "E5",
+      forme: "Oral",
+      titre: "Support et mise à disposition de services informatiques",
+      texte: "Je présente au jury ce portfolio et mon tableau de synthèse, puis je détaille des réalisations.",
+      vers: "/tableau-de-synthese",
+      lien: "Mon tableau de synthèse",
+    },
+    {
+      code: "E6",
+      forme: "Pratique",
+      titre: "Administration des systèmes et des réseaux",
+      texte: "Un dossier de deux réalisations, que je présente et manipule devant le jury.",
+      vers: "/formation/annee-1",
+      lien: "Mes réalisations",
+    },
+    {
+      code: "E7",
+      forme: "Écrit",
+      titre: "Cybersécurité des services informatiques",
+      texte: "Une étude de cas sur la sécurité de l'infrastructure d'une organisation.",
+    },
+  ],
+  // Les autres épreuves, en une ligne sous les cartes.
+  epreuvesGenerales:
+    "Plus les épreuves générales : culture générale et expression, anglais, mathématiques pour l'informatique, culture économique, juridique et managériale.",
 };
 
 // « Ce que j'utilise » sur la page Compétences : les outils de tes RP, de ton alternance
 // et de ton CV, rangés par famille. Ajoute ou retire des outils librement.
 export const outilsMaitrises = [
-  { groupe: "Systèmes", icone: "serveur", outils: ["Windows Server", "Active Directory", "Linux", "PowerShell", "VirtualBox"] },
-  { groupe: "Réseau et sécurité", icone: "bouclier", outils: ["pfSense", "VLAN", "NAT", "CARP"] },
-  { groupe: "Services", icone: "supervision", outils: ["Apache", "Zabbix", "GLPI"] },
-  { groupe: "Parc et support", icone: "parc", outils: ["Masterisation", "Jamf School", "ServiceNow"] },
-  { groupe: "Web", icone: "code", outils: ["React", "Firebase"] },
+  { groupe: "Serveurs", icone: "serveur", outils: ["Windows Server", "Active Directory", "GPO", "Debian", "Proxmox VE", "VirtualBox"] },
+  { groupe: "Postes et parc", icone: "parc", outils: ["Windows 11", "Ubuntu", "Masterisation", "Jamf School", "GLPI"] },
+  { groupe: "Réseau", icone: "reseau", outils: ["VLAN", "LACP", "DHCP", "DNS", "NAT", "Switchs"] },
+  { groupe: "Sécurité", icone: "bouclier", outils: ["pfSense", "CARP", "OpenVPN", "HTTPS", "WSUS"] },
+  { groupe: "Services", icone: "partage", outils: ["Apache", "MariaDB", "Partages SMB", "Droits NTFS"] },
+  { groupe: "Supervision et sauvegarde", icone: "supervision", outils: ["Zabbix", "rsyslog", "rsync", "mysqldump"] },
+  { groupe: "Automatisation", icone: "terminal", outils: ["PowerShell", "Bash", "Ansible", "cron"] },
+  { groupe: "Support et web", icone: "code", outils: ["ServiceNow", "React", "Firebase", "Git"] },
 ];
 
 // Le schéma de ta maquette affiché sur la page d'accueil (repris de tes RP).
+// "rp" : les RP qui ont construit ou utilisé la machine. Un clic sur la machine
+// ouvre la page Formation filtrée sur ces RP.
 export const maquette = {
   wan: "Réseau de la salle",
   pareFeu: [
-    { nom: "pf1", role: "pfSense, maître" },
-    { nom: "pf2", role: "pfSense, secours" },
+    { nom: "pf1", role: "pfSense, maître", rp: ["RP4", "RP5", "RP7", "RP9", "RP13"] },
+    { nom: "pf2", role: "pfSense, secours", rp: ["RP9"] },
   ],
   note: "pf1 et pf2 partagent les passerelles par CARP et se synchronisent sur le réseau SYNC (10.0.0.0/24).",
   zones: [
@@ -69,19 +105,19 @@ export const maquette = {
       nom: "LAN",
       reseau: "192.168.1.0/24",
       machines: [
-        { nom: "CLI-WIN-01", role: "Windows 11" },
-        { nom: "CLI-UBU-01", role: "Ubuntu" },
-        { nom: "SRV-WEB", role: "Apache, HTTPS" },
+        { nom: "CLI-WIN-01", role: "Windows 11", rp: ["RP1", "RP4", "RP8", "RP16", "RP17"] },
+        { nom: "CLI-UBU-01", role: "Ubuntu", rp: ["RP1", "RP13", "RP15"] },
+        { nom: "SRV-WEB", role: "Apache, HTTPS", rp: ["RP2", "RP6", "RP7"] },
       ],
     },
     {
       nom: "SERVEURS",
       reseau: "192.168.2.0/24",
       machines: [
-        { nom: "SRV-DC1", role: "AD DS, DNS, fichiers, WSUS" },
-        { nom: "SRV-SUPERVISION", role: "Zabbix, journaux" },
-        { nom: "SRV-GLPI", role: "GLPI" },
-        { nom: "SRV-SAUVEGARDE", role: "Sauvegardes" },
+        { nom: "SRV-DC1", role: "AD DS, DNS, fichiers, WSUS", rp: ["RP2", "RP8", "RP15", "RP16", "RP17"] },
+        { nom: "SRV-SUPERVISION", role: "Zabbix, journaux", rp: ["RP10", "RP14"] },
+        { nom: "SRV-GLPI", role: "GLPI", rp: ["RP11"] },
+        { nom: "SRV-SAUVEGARDE", role: "Sauvegardes", rp: ["RP12"] },
       ],
     },
   ],

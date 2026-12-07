@@ -68,6 +68,33 @@ export default function Formation() {
             </div>
           </li>
         </ol>
+
+        {formation.epreuves?.length > 0 && (
+          <>
+            <h3 className="sous-titre">Les épreuves professionnelles</h3>
+            <p className="epreuves-intro">{formation.presentation}</p>
+            <ul className="epreuves">
+              {formation.epreuves.map((e) => (
+                <li className="epreuve" key={e.code}>
+                  <p className="epreuve-tete">
+                    <span className="epreuve-code">{e.code}</span>
+                    <span className="epreuve-forme">{e.forme}</span>
+                  </p>
+                  <h4>{e.titre}</h4>
+                  <p>{e.texte}</p>
+                  {e.vers && (
+                    <Lien vers={e.vers} className="epreuve-lien">
+                      {e.lien} <span aria-hidden="true">→</span>
+                    </Lien>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {formation.epreuvesGenerales && (
+              <p className="epreuves-generales">{formation.epreuvesGenerales}</p>
+            )}
+          </>
+        )}
       </div>
     </section>
   )

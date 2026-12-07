@@ -1,14 +1,52 @@
-import { ateliers, formation } from '../data.js'
-import { trouverCompetence } from './outils.js'
+import { useEffect, useState } from 'react'
+import { ateliers, competences, formation, maquette } from '../data.js'
+import { machinesMaquette, parMois, trouverCompetence } from './outils.js'
 import Icone from './Icone.jsx'
 import FilAriane from './FilAriane.jsx'
 import { realisationsFormation } from './Formation.jsx'
 
-// Page « Formation, année N » : les réalisations professionnelles (RP) de l'année.
-// Chaque ligne se déplie au clic pour afficher le détail.
+// La machine demandée dans l'adresse (/formation/annee-1?machine=SRV-WEB),
+// quand on arrive depuis un clic sur la maquette de l'accueil.
+function lireMachine() {
+  const nom = new URLSearchParams(window.location.search).get('machine')
+  return machinesMaquette(maquette).find((m) => m.nom === nom && m.rp?.length) ?? null
+}
+
+function useMachine() {
+  const [machine, setMachine] = useState(lireMachine)
+  useEffect(() => {
+    const relire = () => setMachine(lireMachine())
+    window.addEventListener('popstate', relire)
+    return () => window.removeEventListener('popstate', relire)
+  }, [])
+  function effacer() {
+    window.history.replaceState({}, '', window.location.pathname)
+    setMachine(null)
+  }
+  return [machine, effacer]
+}
+
+// Page « Formation, année N » : les réalisations professionnelles (RP) de l'année,
+// rangées par mois. Les filtres en haut gardent une seule compétence ;
+// chaque ligne se déplie au clic pour afficher le détail.
 export default function Realisations({ annee = 1 }) {
   const infos = formation.annees.find((a) => a.annee === annee)
-  const liste = realisationsFormation(annee)
+  const toutes = realisationsFormation(annee)
+  const [filtre, setFiltre] = useState(null)
+  const [machine, effacerMachine] = useMachine()
+
+  const liste = toutes.filter(
+    (r) =>
+      (!filtre || r.competences.includes(filtre)) && (!machine || machine.rp.includes(r.code)),
+  )
+  const groupes = parMois(liste)
+  // Une seule RP pour cette machine : on l'ouvre directement
+  const ouvrirSeule = Boolean(machine) && liste.length === 1
+
+  // Les compétences présentes cette année, avec leur nombre de réalisations
+  const filtres = competences
+    .map((c) => ({ ...c, n: toutes.filter((r) => r.competences.includes(c.id)).length }))
+    .filter((c) => c.n > 0)
 
   return (
     <section className="section" id="realisations">
@@ -26,14 +64,66 @@ export default function Realisations({ annee = 1 }) {
           </p>
         </div>
 
-        {liste.length > 0 ? (
-          <ul className="realisations flux">
-            {liste.map((r) => (
-              <Realisation r={r} key={r.code + r.titre} />
+        {toutes.length > 0 && (
+          <div className="filtres" role="group" aria-label="Filtrer par compétence">
+            <button
+              type="button"
+              className="filtre"
+              aria-pressed={filtre === null}
+              onClick={() => setFiltre(null)}
+            >
+              Toutes <span className="filtre-n">{toutes.length}</span>
+            </button>
+            {filtres.map((c) => (
+              <button
+                type="button"
+                key={c.id}
+                className="filtre"
+                style={{ '--c': c.couleur }}
+                aria-pressed={filtre === c.id}
+                onClick={() => setFiltre(filtre === c.id ? null : c.id)}
+                title={c.intitule}
+              >
+                <span className="pastille" aria-hidden="true" />
+                {c.court} <span className="filtre-n">{c.n}</span>
+              </button>
             ))}
-          </ul>
-        ) : (
+          </div>
+        )}
+
+        {machine && (
+          <p className="filtre-machine" role="status">
+            <span className="maq-led" aria-hidden="true" />
+            <span>
+              {machine.rp.length === 1 ? 'La RP qui a construit' : 'Les RP qui ont construit'}{' '}
+              <strong>{machine.nom}</strong> ({machine.role})
+            </span>
+            <button type="button" className="filtre-effacer" onClick={effacerMachine}>
+              Tout afficher
+            </button>
+          </p>
+        )}
+
+        {toutes.length === 0 ? (
           <p className="vide">{infos?.aVenir || 'Réalisations à venir.'}</p>
+        ) : liste.length === 0 ? (
+          <p className="vide">Aucune réalisation ne correspond à ce filtre.</p>
+        ) : (
+          groupes.map((g) => (
+            <div className="mois" key={g.mois}>
+              <h3 className="mois-titre">
+                {g.mois.charAt(0).toUpperCase() + g.mois.slice(1)}
+                <span>
+                  {g.liste.length} réalisation{g.liste.length > 1 ? 's' : ''}
+                </span>
+              </h3>
+              <ul className="realisations flux">
+                {g.liste.map((r) => (
+                  <Realisation r={r} key={r.code + r.titre} ouverte={ouvrirSeule} />
+                ))}
+              </ul>
+            </div>
+          ))
         )}
 
         {annee === 1 && ateliers.length > 0 && (
@@ -67,10 +157,10 @@ export default function Realisations({ annee = 1 }) {
   )
 }
 
-export function Realisation({ r }) {
+export function Realisation({ r, ouverte = false }) {
   return (
     <li className="realisation">
-      <details>
+      <details open={ouverte || undefined}>
         <summary>
           <span className="realisation-tuile" aria-hidden="true">
             <Icone nom={r.icone} taille={22} />
@@ -85,7 +175,20 @@ export function Realisation({ r }) {
               {r.code && <span className="realisation-code">{r.code}</span>}
               {r.titre}
             </h4>
-            <span className="realisation-date">{r.date}</span>
+            <span className="realisation-meta">
+              <span className="realisation-pastilles" aria-hidden="true">
+                {r.competences.map((id) => {
+                  const c = trouverCompetence(id)
+                  return c ? <span key={id} style={{ '--c': c.couleur }} title={c.court} /> : null
+                })}
+              </span>
+              {r.lien && (
+                <span className="realisation-pdf">
+                  PDF<span className="sr-only"> : compte rendu disponible</span>
+                </span>
+              )}
+              <span className="realisation-date">{r.date}</span>
+            </span>
           </span>
           <span className="chevron" aria-hidden="true" />
         </summary>

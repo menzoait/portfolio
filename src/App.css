@@ -443,9 +443,9 @@ main > * {
 
 @media (min-width: 1080px) {
   .accueil-grille {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 4rem;
+    gap: 3.5rem;
   }
 }
 
@@ -468,7 +468,7 @@ main > * {
 .accueil-accroche {
   margin-top: 1.5rem;
   color: #fff;
-  font-size: clamp(1.6rem, 2.7vw, 2.4rem);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
   font-weight: 750;
   line-height: 1.16;
   letter-spacing: -0.015em;
@@ -704,7 +704,7 @@ main > * {
 
 .outils-groupes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: 0.75rem;
   margin: 0;
   padding: 0;
@@ -800,6 +800,7 @@ main > * {
 
 /* ===================== Schéma de la maquette ===================== */
 .maquette {
+  container-type: inline-size;
   margin: 0;
   padding: clamp(1.1rem, 3vw, 1.75rem);
   border: 1px solid var(--trait);
@@ -813,6 +814,13 @@ main > * {
   color: var(--texte-doux);
   font-size: 0.875rem;
   font-weight: 650;
+}
+
+.maquette-titre span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
 .maq-wan {
@@ -965,7 +973,9 @@ main > * {
   line-height: 1.5;
 }
 
-@media (max-width: 520px) {
+/* Maquette étroite (colonne de l'accueil, téléphone) : les zones l'une sous l'autre,
+   les machines sur deux colonnes, pour que les noms tiennent sur une ligne */
+@container (max-width: 36rem) {
   .maq-fourche {
     display: none;
   }
@@ -976,6 +986,11 @@ main > * {
 
   .maq-zone ul {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .maq-noeud-texte strong {
+    font-size: 0.8125rem;
+    font-stretch: 80%;
   }
 }
 
@@ -3402,5 +3417,480 @@ details[open] .chevron {
   .mentions .infos > div {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+  }
+}
+
+/* ================= Maquette cliquable (accueil) ================= */
+.maq-noeud {
+  position: relative;
+}
+
+a.maq-noeud {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.maq-noeud:hover,
+a.maq-noeud:focus-visible {
+  border-color: var(--lien);
+  background: var(--survol);
+}
+
+.maq-noeud-sombre.est-lien:hover,
+.maq-noeud-sombre.est-lien:focus-visible {
+  border-color: var(--lien);
+}
+
+/* « 3 RP » apparaît au survol, en haut à droite de la machine */
+.maq-rp {
+  position: absolute;
+  top: -0.55rem;
+  right: 0.4rem;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+  background: var(--lien);
+  color: #0d1620;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+}
+
+a.maq-noeud:hover .maq-rp,
+a.maq-noeud:focus-visible .maq-rp {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .maq-rp {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.maq-noeud,
+  .maq-rp {
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      opacity 0.15s,
+      transform 0.15s;
+  }
+}
+
+/* ============ Formation : filtres, mois, pastilles, badge PDF ============ */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.filtre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: var(--creux);
+  color: var(--texte);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtre:hover {
+  border-color: #4b5966;
+  background: var(--survol);
+}
+
+.filtre[aria-pressed='true'] {
+  border-color: var(--c, var(--etiquette));
+  background: color-mix(in srgb, var(--c, #eef1f4) 16%, var(--creux));
+}
+
+.filtre .pastille {
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+.filtre-n {
+  min-width: 1.4rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  color: var(--texte-doux);
+  font-size: 0.75rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.filtre-machine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+  margin: -0.75rem 0 1.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #2b5a41;
+  border-radius: 10px;
+  background: rgb(69 212 131 / 0.07);
+  color: #cfeedd;
+  font-size: 0.9375rem;
+}
+
+.filtre-effacer {
+  margin-left: auto;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid #3f6f55;
+  border-radius: 6px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.filtre-effacer:hover {
+  background: rgb(69 212 131 / 0.12);
+}
+
+.mois + .mois {
+  margin-top: 2rem;
+}
+
+.mois-titre {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 750;
+  font-stretch: 110%;
+}
+
+.mois-titre span {
+  color: var(--texte-doux);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-stretch: 100%;
+}
+
+.realisation-meta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.realisation-pastilles {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.realisation-pastilles span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.realisation-pdf {
+  padding: 0.05rem 0.35rem;
+  border: 1px solid #4a5866;
+  border-radius: 3px;
+  color: var(--texte-doux);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.realisation-entete {
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .realisation-entete {
+    align-items: flex-start;
+  }
+
+  .realisation-meta {
+    gap: 0.6rem;
+  }
+}
+
+/* ===================== Le BTS SIO : les épreuves ===================== */
+.epreuves-intro {
+  max-width: 44rem;
+  margin-bottom: 1.25rem;
+  color: var(--texte-doux);
+}
+
+.epreuves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.epreuve {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem 1.25rem;
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  background: var(--creux);
+  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.3);
+}
+
+.epreuve-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.epreuve-code {
+  padding: 0.05rem 0.45rem;
+  border-radius: 2px;
+  background: var(--etiquette);
+  color: var(--etiquette-texte);
+  font-size: 0.9375rem;
+  font-weight: 850;
+  font-stretch: 85%;
+}
+
+.epreuve-forme {
+  color: var(--texte-doux);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.epreuve h4 {
+  font-size: 1.0625rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.epreuve p:not(.epreuve-tete) {
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.epreuve-lien {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-weight: 650;
+}
+
+.epreuves-generales {
+  margin-top: 1rem;
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+}
+
+/* ===================== Easter egg : le terminal caché ===================== */
+.terminal {
+  --mono: 'Cascadia Mono', 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, Consolas, monospace;
+  width: min(46rem, calc(100% - 2rem));
+  height: min(30rem, calc(100% - 4rem));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #3a4652;
+  border-radius: 10px;
+  background: #0b1015;
+  color: #d5dde5;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.8);
+}
+
+.terminal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal::backdrop {
+  background: rgb(5 8 11 / 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.terminal-barre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem;
+  border-bottom: 1px solid #222b33;
+  background: linear-gradient(var(--panneau-haut), var(--panneau-bas));
+  color: var(--texte-doux);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.terminal-points {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.terminal-points span {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.terminal-points span:nth-child(2) {
+  background: #febc2e;
+}
+
+.terminal-points span:nth-child(3) {
+  background: #28c840;
+}
+
+.terminal-fermer {
+  margin-left: auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--texte-doux);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.terminal-fermer:hover {
+  background: var(--survol);
+  color: #fff;
+}
+
+.terminal-ecran {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.9rem 1rem 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.terminal-ecran p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal-info {
+  color: var(--texte-doux);
+}
+
+.terminal-erreur {
+  color: #ff8a8a;
+}
+
+.terminal-commande {
+  color: #fff;
+}
+
+.terminal-commande + p:not(.terminal-commande) {
+  margin-top: 0.15rem;
+}
+
+.terminal-invite {
+  color: var(--led);
+  font-weight: 700;
+}
+
+.terminal-invite span {
+  color: var(--lien);
+}
+
+.terminal-logo {
+  margin: 0.3rem 0;
+  color: var(--lien);
+  font-family: var(--mono);
+  line-height: 1.15;
+}
+
+.terminal-saisie {
+  display: flex;
+  align-items: baseline;
+}
+
+.terminal-saisie input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  caret-color: var(--led);
+}
+
+/* L'écran de démarrage, façon BIOS */
+.bios {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: #000;
+  color: #c0c0c0;
+  cursor: pointer;
+}
+
+.bios pre {
+  font-family: 'Cascadia Mono', 'DejaVu Sans Mono', ui-monospace, Consolas, monospace;
+  font-size: clamp(0.75rem, 1.6vw, 1rem);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.bios-curseur {
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bios-curseur {
+    animation: clignoter 1s steps(1) infinite;
+  }
+}
+
+@keyframes clignoter {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Sur téléphone, les filtres défilent sur une seule ligne au lieu de prendre tout l'écran */
+@media (max-width: 640px) {
+  .filtres {
+    flex-wrap: nowrap;
+    margin-inline: -0.25rem;
+    padding: 0.25rem 2rem 0.5rem 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+
+  .filtres::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filtre {
+    flex: none;
   }
 }

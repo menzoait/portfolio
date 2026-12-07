@@ -15,6 +15,7 @@ function numero(chemin) {
 export default function Entete({ cheminActif }) {
   const [ouvert, setOuvert] = useState(false)
   const tiroir = useRef(null)
+  const clics = useRef([])
   const pageActive = pages.find((p) => p.chemin === cheminActif)
 
   // Ouvrir ou fermer la fenêtre selon l'état, et bloquer le défilement derrière
@@ -35,6 +36,16 @@ export default function Entete({ cheminActif }) {
   function clicDansTiroir(e) {
     if (e.target === e.currentTarget || e.target.closest('a')) {
       tiroir.current?.close()
+    }
+  }
+
+  // Easter egg : 5 clics rapides sur le nom ouvrent le terminal caché (voir Terminal.jsx)
+  function clicNom() {
+    const maintenant = Date.now()
+    clics.current = [...clics.current.filter((t) => maintenant - t < 2500), maintenant]
+    if (clics.current.length >= 5) {
+      clics.current = []
+      window.dispatchEvent(new Event('ouvrir-terminal'))
     }
   }
 
@@ -63,7 +74,12 @@ export default function Entete({ cheminActif }) {
           <span className="sr-only">Ouvrir le menu</span>
         </button>
 
-        <Lien vers="/" className="marque" aria-current={cheminActif === '/' ? 'page' : undefined}>
+        <Lien
+          vers="/"
+          className="marque"
+          aria-current={cheminActif === '/' ? 'page' : undefined}
+          onClick={clicNom}
+        >
           {profil.prenom} {profil.nom}
         </Lien>
 

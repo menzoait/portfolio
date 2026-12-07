@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import Entete from './components/Entete.jsx'
 import PiedDePage from './components/PiedDePage.jsx'
 import Suite from './components/Suite.jsx'
+import Terminal from './components/Terminal.jsx'
 import { pages, redirections } from './pages.js'
 import { Lien, useChemin } from './routeur.jsx'
 import { profil } from './data.js'
@@ -58,6 +59,7 @@ export default function App() {
         <span className="rail" aria-hidden="true" />
       </div>
       <PiedDePage />
+      <Terminal />
     </>
   )
 }

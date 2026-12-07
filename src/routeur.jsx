@@ -32,8 +32,9 @@ export function useChemin() {
 
 // Lien interne : change de page sans recharger le site.
 // Ctrl+clic ou clic molette ouvrent toujours un nouvel onglet normalement.
-export function Lien({ vers, children, ...props }) {
+export function Lien({ vers, children, onClick, ...props }) {
   function clic(e) {
+    onClick?.(e)
     if (e.defaultPrevented || e.button !== 0) return
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()

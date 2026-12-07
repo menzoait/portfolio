@@ -19,6 +19,7 @@ export default function Accueil() {
               {profil.prenom} {profil.nom}
             </h1>
             <p className="accueil-accroche">{profil.accroche}</p>
+            {profil.intro && <p className="accueil-intro">{profil.intro}</p>}
 
             {alternance.entreprise && (
               <p className="statut">
