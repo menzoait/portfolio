@@ -78,7 +78,7 @@ export const maquette = {
       nom: "SERVEURS",
       reseau: "192.168.2.0/24",
       machines: [
-        { nom: "SRV-DC1", role: "AD DS, DNS, fichiers" },
+        { nom: "SRV-DC1", role: "AD DS, DNS, fichiers, WSUS" },
         { nom: "SRV-SUPERVISION", role: "Zabbix, journaux" },
         { nom: "SRV-GLPI", role: "GLPI" },
         { nom: "SRV-SAUVEGARDE", role: "Sauvegardes" },
@@ -364,7 +364,7 @@ export const realisations = [
       { nom: "pf1 et pf2", systeme: "pfSense 2.6.0" },
     ],
     outils: ["rsync", "mysqldump", "cron", "Sauvegarde Windows Server", "Samba"],
-    lien: "",
+    lien: "/docs/rp12-sauvegarde-restauration.pdf",
   },
   {
     code: "RP13",
@@ -383,7 +383,7 @@ export const realisations = [
       { nom: "SRV-DC1", systeme: "Windows Server 2019" },
     ],
     outils: ["OpenVPN", "Certificats", "Bureau à distance"],
-    lien: "",
+    lien: "/docs/rp13-vpn-acces-distant.pdf",
   },
   {
     code: "RP14",
@@ -403,7 +403,7 @@ export const realisations = [
       { nom: "pfSense", systeme: "pfSense 2.6.0" },
     ],
     outils: ["rsyslog", "NTP", "WEF", "grep"],
-    lien: "",
+    lien: "/docs/rp14-journalisation.pdf",
   },
   {
     code: "RP15",
@@ -421,7 +421,7 @@ export const realisations = [
       { nom: "SRV-WEB-01", systeme: "Debian 13" },
     ],
     outils: ["PowerShell", "Active Directory", "Ansible", "SSH"],
-    lien: "",
+    lien: "/docs/rp15-automatisation.pdf",
   },
   {
     code: "RP16",
@@ -439,7 +439,27 @@ export const realisations = [
       { nom: "pfSense", systeme: "pfSense 2.6.0" },
     ],
     outils: ["Partages SMB", "Droits NTFS", "GPO", "FSRM"],
-    lien: "",
+    lien: "/docs/rp16-serveur-de-fichiers.pdf",
+  },
+  {
+    code: "RP17",
+    titre: "Gestion des mises à jour",
+    icone: "miseajour",
+    cadre: "formation",
+    contexte,
+    date: "31/10/2026",
+    description:
+      "Les mises à jour ne s'installent plus n'importe quand. Côté Windows, WSUS sur SRV-DC1 les distribue par anneaux : le groupe Test d'abord, puis Production, selon l'OU du poste et sa GPO, avec une règle pfSense qui laisse passer le port 8530. Côté Debian, unattended-upgrades installe seul les correctifs de sécurité et un playbook Ansible met à jour les serveurs d'un coup.",
+    competences: ["patrimoine", "service"],
+    machines: [
+      { nom: "SRV-DC1", systeme: "Windows Server 2019" },
+      { nom: "CLI-WIN-01", systeme: "Windows 11" },
+      { nom: "SRV-SAUVEGARDE", systeme: "Debian 13" },
+      { nom: "SRV-WEB", systeme: "Debian 13" },
+      { nom: "pfSense", systeme: "pfSense 2.6.0" },
+    ],
+    outils: ["WSUS", "GPO", "unattended-upgrades", "Ansible"],
+    lien: "/docs/rp17-mises-a-jour.pdf",
   },
   {
     code: "",
