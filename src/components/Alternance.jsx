@@ -49,8 +49,56 @@ export default function Alternance() {
         </div>
         <p className="flux-legende">
           {alternance.periode && <>Alternance {alternance.periode}</>}
-          {alternance.rythme && <>, {alternance.rythme}</>}
         </p>
+
+        {/* La semaine type : un bloc par jour. On ne dit pas quels jours, seulement combien. */}
+        {alternance.semaine && (
+          <div className="semaine">
+            <div className="semaine-jours" aria-hidden="true">
+              {Array.from({ length: alternance.semaine.formation }, (_, i) => (
+                <span className="est-ecole" key={`f${i}`} />
+              ))}
+              {Array.from({ length: alternance.semaine.entreprise }, (_, i) => (
+                <span className="est-terrain" key={`e${i}`} />
+              ))}
+            </div>
+            <p>Chaque semaine : {alternance.rythme}</p>
+          </div>
+        )}
+
+        {/* La mission qui résume le mieux le terrain */}
+        {alternance.aLaUne && (
+          <Lien vers={alternance.aLaUne.vers} className="a-la-une">
+            <span className="a-la-une-chiffre">
+              <strong>{alternance.aLaUne.chiffre}</strong>
+              {alternance.aLaUne.unite}
+            </span>
+            <span className="a-la-une-texte">
+              <strong>{alternance.aLaUne.titre}</strong>
+              <span>{realisations.find((r) => r.titre === alternance.aLaUne.titre)?.description}</span>
+              <span className="a-la-une-suite">
+                Voir mes missions <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </Lien>
+        )}
+
+        {alternance.quotidien?.length > 0 && (
+          <>
+            <h3 className="sous-titre">Mon quotidien</h3>
+            <ul className="quotidien">
+              {alternance.quotidien.map((q) => (
+                <li key={q.titre}>
+                  <span className="flux-noeud" aria-hidden="true">
+                    <Icone nom={q.icone} taille={20} />
+                  </span>
+                  <h4>{q.titre}</h4>
+                  <p>{q.texte}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         {/* Où je travaille : la direction, le service et le poste */}
         <div className="fiche fiche-entreprise">

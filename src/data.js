@@ -650,6 +650,21 @@ export const realisations = [
     outils: ["Jamf School", "iPadOS", "MDM"],
     lien: "",
   },
+  {
+    code: "",
+    titre: "Préparation des iPad d'un collège qui ferme",
+    icone: "tablette",
+    cadre: "pro1",
+    contexte: "En entreprise, Conseil départemental du Val-d'Oise",
+    date: "12/2026",
+    description:
+      "Un collège du Val-d'Oise ferme en cours d'année à cause de fissures dans le bâtiment. Il a fallu prévoir et préparer environ 700 iPad, pour tous les élèves et le personnel.",
+    objectif: "Équiper chaque élève et chaque membre du personnel malgré la fermeture du bâtiment.",
+    competences: ["patrimoine", "service"],
+    machines: [],
+    outils: ["iPad"],
+    lien: "",
+  },
 ];
 
 // Tes certifications (badges Credly de Cisco Networking Academy).
@@ -717,11 +732,38 @@ export const alternance = {
   direction: "Direction de l'Éducation et des Collèges",
   service: "Développement et Stratégie Numérique",
   periode: "2026 – 2028",
-  rythme: "", // ex: "2 jours en formation, 3 jours en entreprise" (laisse "" pour masquer)
+  rythme: "2 jours en formation, 3 jours en entreprise", // laisse "" pour masquer
+  // La semaine en chiffres, pour le petit schéma des 5 jours sous le flux
+  semaine: { formation: 2, entreprise: 3 },
   presentation: "Le Département est notamment chargé des collèges du Val-d'Oise.",
   // Ton quotidien en 2 ou 3 phrases (ce que fait ton service, ce que tu gères, avec qui).
   // Laisse "" pour masquer la ligne « Mon rôle » sur la page Alternance.
-  role: "",
+  role: "J'interviens dans les collèges du département et je prépare le matériel au bureau : masterisation des PC et gestion des iPad.",
+  // « Mon quotidien » : une carte par type d'activité (icônes : voir Icone.jsx)
+  quotidien: [
+    {
+      titre: "Dans les collèges",
+      icone: "lieu",
+      texte: "Je me déplace dans différents collèges du Val-d'Oise pour intervenir sur place.",
+    },
+    {
+      titre: "Au bureau, les PC",
+      icone: "ecran",
+      texte: "Je prépare les postes par masterisation : une même image système installée sur chacun.",
+    },
+    {
+      titre: "Au bureau, les iPad",
+      icone: "tablette",
+      texte: "Je participe à la gestion de la flotte d'iPad des collèges avec Jamf School.",
+    },
+  ],
+  // Mission mise en avant : "titre" doit être celui d'une mission de "realisations"
+  aLaUne: {
+    chiffre: "700",
+    unite: "iPad environ",
+    titre: "Préparation des iPad d'un collège qui ferme",
+    vers: "/alternance/annee-1",
+  },
   // Les missions de chaque année sont les réalisations dont le "cadre" vaut "pro1" ou "pro2".
   annees: [
     { cadre: "pro1", titre: "Année 1", periode: "2026-2027", aVenir: "" },
@@ -844,6 +886,30 @@ export const veille = {
   ],
   // Les plus récents en premier. Relis chaque résumé et reformule-le avec tes mots.
   articles: [
+    {
+      date: "18 décembre 2026",
+      titre: "Intune : des applications en libre-service grâce à la gestion déclarative",
+      source: "CCMEXEC (en anglais)",
+      url: "https://ccmexec.com/2026/12/apple-ddm-available-app-support-in-microsoft-intune/",
+      resume:
+        "Avec Intune, une application gérée en DDM peut maintenant être proposée au choix dans le Portail d'entreprise, et plus seulement imposée. Il faut iOS ou iPadOS 18 au minimum : avant de changer de méthode, on vérifie donc la version des appareils du parc.",
+    },
+    {
+      date: "14 décembre 2026",
+      titre: "iPadOS 27 : les nouveautés pour les appareils gérés",
+      source: "Assistance Apple (en anglais)",
+      url: "https://support.apple.com/en-md/148829",
+      resume:
+        "Les anciennes commandes MDM de mise à jour ne marchent plus avec iPadOS 27 : la gestion déclarative devient obligatoire. Depuis la 27.2, un iPad supervisé ne propose plus l'effacement en mode de récupération. Utile en collège, où un élève pourrait tenter de réinitialiser sa tablette.",
+    },
+    {
+      date: "6 novembre 2026",
+      titre: "La formation Jamf 100 s'ouvre aux blueprints",
+      source: "Blog Jamf (en anglais)",
+      url: "https://www.jamf.com/blog/jamf-100-updates/",
+      resume:
+        "Le cours d'introduction à Jamf Pro gagne deux leçons : les blueprints, qui regroupent les réglages au même endroit, et les contrôles de conformité, qui transforment des règles de sécurité en réglages. Il se suit à son rythme.",
+    },
     {
       date: "9 octobre 2026",
       titre: "État de l'union – Éducation : JNUC 2026",
