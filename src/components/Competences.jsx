@@ -12,23 +12,23 @@ export default function Competences() {
         <FilAriane etapes={[{ titre: 'Compétences' }, { titre: 'Le bilan' }]} />
         <div className="section-tete">
           <h2 className="section-titre">Compétences</h2>
-          <p className="section-intro">
-            Le bilan de la formation et de l'alternance : un câble branché, la compétence est
-            couverte. Détail dans le <Lien vers="/tableau-de-synthese">tableau de synthèse</Lien>.
-          </p>
         </div>
 
         <PanneauBrassage />
 
+        <p className="lien-suite">
+          <Lien vers="/tableau-de-synthese">
+            Tableau de synthèse <span aria-hidden="true">→</span>
+          </Lien>
+        </p>
+
         <h3 className="sous-titre">Ce que j'utilise</h3>
         <ul className="outils-groupes">
           {outilsMaitrises.map((g) => (
-            <li className="outils-groupe" key={g.groupe}>
-              <span className="outils-icone" aria-hidden="true">
-                <Icone nom={g.icone} taille={22} />
-              </span>
+            <li className="apparait" key={g.groupe}>
+              <Icone nom={g.icone} taille={28} />
               <h4>{g.groupe}</h4>
-              <ul className="outils-liste">
+              <ul>
                 {g.outils.map((o) => (
                   <li key={o}>{o}</li>
                 ))}

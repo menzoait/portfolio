@@ -12,6 +12,7 @@ const nomSite = `${profil.prenom} ${profil.nom}`
 
 // La page est une baie serveur : deux rails de fixation, et la page affichée
 // est un module vissé dedans, numéroté selon sa place dans la visite (U01, U02...).
+// La baie est bien visible sur l'accueil, et plus discrète sur les autres pages.
 // Sous chaque page, la barre « Suite » mène à la page suivante de la visite.
 export default function App() {
   const cheminDemande = useChemin()
@@ -45,7 +46,7 @@ export default function App() {
         Aller au contenu
       </a>
       <Entete cheminActif={chemin} />
-      <div className={page?.aere ? 'baie est-aeree' : 'baie'}>
+      <div className={chemin === '/' ? 'baie' : 'baie est-aeree'}>
         <span className="rail" aria-hidden="true" />
         <main
           id="contenu"

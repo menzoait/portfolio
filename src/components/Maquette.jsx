@@ -9,8 +9,7 @@ export default function Maquette() {
   return (
     <figure className="maquette">
       <figcaption className="maquette-titre">
-        Ma maquette d'infrastructure
-        <span>Cliquez sur une machine pour voir les RP qui l'ont construite.</span>
+        Ma maquette <span>Cliquez sur une machine</span>
       </figcaption>
 
       <div className="maq-wan">
@@ -44,8 +43,6 @@ export default function Maquette() {
           </div>
         ))}
       </div>
-
-      <p className="maquette-note">{maquette.note}</p>
     </figure>
   )
 }

@@ -15,12 +15,6 @@ export const profil = {
   titre: "Étudiant en BTS SIO, option SISR, à l'ENSITECH de Cergy",
   // La grande phrase de la page d'accueil : courte, elle se lit d'un coup d'œil.
   accroche: "Futur technicien systèmes et réseaux, en alternance.",
-  // Le paragraphe juste en dessous, pour en dire un peu plus.
-  intro:
-    "Je prépare le BTS SIO option SISR à l'ENSITECH de Cergy. En entreprise, j'assure le support informatique des collèges du Val-d'Oise. En formation, je construis ma propre infrastructure de test, du pare-feu à la sauvegarde.",
-  // Le paragraphe sous la phrase (réécris-le avec tes mots si tu veux).
-  presentation:
-    "Au Conseil départemental du Val-d'Oise, je prépare et déploie les postes, je configure switchs, imprimantes et iPad, et je traite les tickets des utilisateurs. En formation, je construis sous VirtualBox une infrastructure complète : deux pfSense en haute disponibilité, Active Directory, un site web en HTTPS, la supervision avec Zabbix et la gestion de parc avec GLPI.",
   email: "menzoaittahar@gmail.com",
   // Laisse "" pour masquer un lien. Exemple : "https://www.linkedin.com/in/ton-profil"
   linkedin: "https://www.linkedin.com/in/menzo-ait-tahar/",
@@ -40,41 +34,20 @@ export const formation = {
   option: "SISR, solutions d'infrastructure, systèmes et réseaux",
   ecole: "ENSITECH, Cergy",
   rythme: "En alternance",
-  presentation:
-    "Le BTS SIO se prépare en deux ans. L'option SISR forme à installer, administrer et sécuriser l'infrastructure d'une organisation : postes, serveurs, réseaux et services.",
   annees: [
     { annee: 1, titre: "Année 1", periode: "2026-2027", aVenir: "" },
     { annee: 2, titre: "Année 2", periode: "2027-2028", aVenir: "Réalisations à partir de septembre 2027." },
   ],
-  // Les épreuves professionnelles du diplôme (page « Le BTS SIO »).
+  // Les épreuves professionnelles du diplôme (page « Le BTS SIO »), en quelques mots.
   // "vers" : la page du portfolio qui sert à préparer l'épreuve.
   epreuves: [
-    {
-      code: "E5",
-      forme: "Oral",
-      titre: "Support et mise à disposition de services informatiques",
-      texte: "Je présente au jury ce portfolio et mon tableau de synthèse, puis je détaille des réalisations.",
-      vers: "/tableau-de-synthese",
-      lien: "Mon tableau de synthèse",
-    },
-    {
-      code: "E6",
-      forme: "Pratique",
-      titre: "Administration des systèmes et des réseaux",
-      texte: "Un dossier de deux réalisations, que je présente et manipule devant le jury.",
-      vers: "/formation/annee-1",
-      lien: "Mes réalisations",
-    },
-    {
-      code: "E7",
-      forme: "Écrit",
-      titre: "Cybersécurité des services informatiques",
-      texte: "Une étude de cas sur la sécurité de l'infrastructure d'une organisation.",
-    },
+    // Support et mise à disposition de services informatiques
+    { code: "E5", forme: "Oral", texte: "Mon tableau de synthèse", vers: "/tableau-de-synthese" },
+    // Administration des systèmes et des réseaux
+    { code: "E6", forme: "Pratique", texte: "Deux de mes réalisations", vers: "/formation/annee-1" },
+    // Cybersécurité des services informatiques
+    { code: "E7", forme: "Écrit", texte: "La cybersécurité" },
   ],
-  // Les autres épreuves, en une ligne sous les cartes.
-  epreuvesGenerales:
-    "Plus les épreuves générales : culture générale et expression, anglais, mathématiques pour l'informatique, culture économique, juridique et managériale.",
 };
 
 // « Ce que j'utilise » sur la page Compétences : les outils de tes RP, de ton alternance
@@ -99,7 +72,6 @@ export const maquette = {
     { nom: "pf1", role: "pfSense, maître", rp: ["RP4", "RP5", "RP7", "RP9", "RP13"] },
     { nom: "pf2", role: "pfSense, secours", rp: ["RP9"] },
   ],
-  note: "pf1 et pf2 partagent les passerelles par CARP et se synchronisent sur le réseau SYNC (10.0.0.0/24).",
   zones: [
     {
       nom: "LAN",
@@ -810,12 +782,12 @@ export const experiences = [
 // Les ateliers pratiques validés sur la plateforme de la formation (parcours guidés).
 // Ils s'affichent sous les réalisations de l'année 1. niveaux = nombre d'étapes validées.
 export const ateliers = [
-  { titre: "Switch : les bases", type: "Réseau", niveaux: 4, icone: "reseau" },
-  { titre: "VLAN et routage", type: "Réseau", niveaux: 5, icone: "annuaire" },
-  { titre: "ACL", type: "Réseau", niveaux: 4, icone: "filtre" },
-  { titre: "Dépannage et missions", type: "Réseau", niveaux: 6, icone: "recherche" },
-  { titre: "Proxmox", type: "Virtualisation", niveaux: 14, icone: "virtualisation" },
-  { titre: "Monter un PC", type: "Matériel", niveaux: 6, icone: "puce" },
+  { titre: "Switch : les bases", niveaux: 4, icone: "reseau" },
+  { titre: "VLAN et routage", niveaux: 5, icone: "annuaire" },
+  { titre: "ACL", niveaux: 4, icone: "filtre" },
+  { titre: "Dépannage et missions", niveaux: 6, icone: "recherche" },
+  { titre: "Proxmox", niveaux: 14, icone: "virtualisation" },
+  { titre: "Monter un PC", niveaux: 6, icone: "puce" },
 ];
 
 // Tes projets web (dépôt GitHub tp-git-bts-sio, publiés avec GitHub Pages).
@@ -830,7 +802,7 @@ export const projets = [
     icone: "calcul",
     sisr: true,
     description:
-      "Une adresse IP et un préfixe suffisent : le site donne le réseau, le broadcast, la plage d'hôtes, le masque et la vue binaire des 32 bits.",
+      "Une adresse IP, un préfixe : tout le réseau est calculé.",
     technos: ["HTML", "CSS", "JavaScript"],
     site: `${pagesGithub}/calculateur-sous-reseaux/`,
     code: `${depot}/calculateur-sous-reseaux`,
@@ -839,7 +811,7 @@ export const projets = [
     titre: "Ligue des champions 2026-27",
     icone: "trophee",
     description:
-      "Site non officiel de la phase de ligue : scores en direct, classement et fiches des clubs, mis à jour toutes les 30 secondes.",
+      "Scores en direct, classement et fiches des clubs. Site non officiel.",
     technos: ["JavaScript", "API publique"],
     site: `${pagesGithub}/ldc-2026-27/`,
     code: `${depot}/ldc-2026-27`,
@@ -852,14 +824,12 @@ export const projets = [
 export const veille = {
   // Les étapes de ta démarche de veille, affichées en flux (icônes : voir Icone.jsx)
   demarche: [
-    { titre: "Rechercher", detail: "Blogs Jamf, Microsoft et Apple, alertes", icone: "recherche" },
-    { titre: "Trier", detail: "Sources officielles et récentes d'abord", icone: "filtre" },
-    { titre: "Analyser", detail: "Ce que ça change pour les iPad que je gère", icone: "analyse" },
-    { titre: "Partager", detail: "Un résumé par article, ici", icone: "partage" },
+    { titre: "Rechercher", icone: "recherche" },
+    { titre: "Trier", icone: "filtre" },
+    { titre: "Analyser", icone: "analyse" },
+    { titre: "Partager", icone: "partage" },
   ],
   sujet: "La gestion des appareils mobiles (MDM)",
-  description:
-    "Gérer à distance une flotte d'iPad et de postes : inscription, réglages, applications, mises à jour et sécurité. Je pratique ce sujet chaque jour en alternance avec Jamf School.",
   sources: [
     { nom: "Blog Jamf", url: "https://www.jamf.com/fr/blog/" },
     { nom: "Nouveautés Microsoft Intune", url: "https://learn.microsoft.com/fr-fr/intune/intune-service/fundamentals/whats-new" },

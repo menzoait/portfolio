@@ -488,14 +488,6 @@ main > * {
   font-size: 0.9375rem;
 }
 
-.accueil-intro {
-  max-width: 38rem;
-  margin-top: 1.25rem;
-  color: var(--texte-doux);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-}
-
 /* Liens texte soulignés sous la présentation */
 .accueil-visite {
   display: flex;
@@ -575,44 +567,6 @@ main > * {
   margin: 0;
 }
 
-/* Liens vers les pages voisines, en bas d'une page */
-.liens-suite {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.75rem;
-  margin: 2.25rem 0 0;
-  padding: 1.5rem 0 0;
-  border-top: 1px solid var(--trait);
-  list-style: none;
-}
-
-.liens-suite a {
-  font-weight: 600;
-}
-
-/* « Ce que j'utilise » : les outils rangés par famille */
-.outils-maitrises {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-  padding-top: 2rem;
-  border-top: 1px solid var(--trait);
-}
-
-.outils-titre {
-  margin-bottom: 1rem;
-  color: var(--texte-doux);
-  font-size: 1rem;
-  font-weight: 650;
-}
-
-.outils-groupes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .outils-icone {
   display: inline-grid;
   place-items: center;
@@ -623,39 +577,6 @@ main > * {
   border-radius: 9px;
   background: linear-gradient(var(--panneau-haut), var(--panneau-bas));
   color: #6ea8ff;
-}
-
-.outils-groupe {
-  padding: 1.1rem 1.1rem 1.2rem;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  background: var(--creux);
-  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.3);
-}
-
-.outils-groupe h3,
-.outils-groupe h4 {
-  margin-bottom: 0.75rem;
-  font-size: 1rem;
-  font-weight: 750;
-}
-
-.outils-liste {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.outils-liste li {
-  padding: 0.2rem 0.55rem;
-  border: 1px solid #3a4652;
-  border-radius: 5px;
-  background: var(--module-haut);
-  color: #d5dde5;
-  font-size: 0.8125rem;
 }
 
 .actions {
@@ -719,8 +640,7 @@ main > * {
 }
 
 .maquette-titre span {
-  display: block;
-  margin-top: 0.2rem;
+  margin-left: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 400;
 }
@@ -868,13 +788,6 @@ main > * {
   font-size: 0.75rem;
 }
 
-.maquette-note {
-  margin-top: 1.1rem;
-  color: var(--texte-doux);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-
 /* Maquette étroite (colonne de l'accueil, téléphone) : les zones l'une sous l'autre,
    les machines sur deux colonnes, pour que les noms tiennent sur une ligne */
 @container (max-width: 36rem) {
@@ -943,20 +856,6 @@ main > * {
   font-size: 1.3125rem;
   font-weight: 750;
   font-stretch: 110%;
-}
-
-/* Titre à gauche, contenu à droite sur grand écran */
-@media (min-width: 960px) {
-  .section-deux-colonnes .conteneur {
-    display: grid;
-    grid-template-columns: 17rem 1fr;
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .section-deux-colonnes .section-tete {
-    margin-bottom: 0;
-  }
 }
 
 .vide {
@@ -1107,13 +1006,6 @@ main > * {
   color: var(--texte-doux);
   font-weight: 600;
   font-stretch: 100%;
-  font-variant-numeric: tabular-nums;
-}
-
-.realisation-date {
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1367,106 +1259,8 @@ details[open] .chevron {
   box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.3);
 }
 
-.alternance-tete {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-}
-
-.alternance-tete .maq-led {
-  margin-top: 0.55rem;
-}
-
-.alternance-poste {
-  font-size: 1.3125rem;
-  font-weight: 750;
-  font-stretch: 108%;
-}
-
-.alternance-entreprise {
-  margin-top: 0.15rem;
-  color: var(--texte-doux);
-}
-
-.alternance-presentation {
-  margin-top: 1.25rem;
-}
-
-.alternance-infos {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--trait);
-}
-
-.alternance-bloc {
-  margin-top: 1.75rem;
-}
-
-.alternance-bloc h4 {
-  margin-bottom: 0.6rem;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.alternance-missions {
-  display: grid;
-  gap: 0.45rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.alternance-missions li {
-  position: relative;
-  padding-left: 1.25rem;
-}
-
-.alternance-missions li::before {
-  content: '';
-  position: absolute;
-  top: 0.62em;
-  left: 0.2rem;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 2px;
-  background: var(--texte-doux);
-}
-
-.alternance-rp {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--trait);
-}
-
-.alternance-rp li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.2rem 1rem;
-  padding-block: 0.7rem;
-  border-bottom: 1px solid var(--trait);
-}
-
-.alternance-rp a {
-  font-weight: 650;
-}
-
-.alternance-rp span {
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-}
-
 .alternance + .annee {
   margin-top: 3rem;
-}
-
-.annee-compte {
-  margin-left: 0.75rem;
-  padding: 0.05rem 0.55rem;
-  border: 1px solid var(--trait);
-  border-radius: 999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
 }
 
 /* ===================== Panneau de brassage ===================== */
@@ -1840,12 +1634,6 @@ details[open] .chevron {
 }
 
 /* ========================= Certifications ========================= */
-.certification-profil {
-  display: inline-block;
-  margin-top: 1rem;
-  font-weight: 600;
-}
-
 .certifications {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
@@ -1866,65 +1654,6 @@ details[open] .chevron {
   box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.3);
 }
 
-/* Le badge posé sur une tuile claire, comme une étiquette de matériel */
-.certification-tuile {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 5.75rem;
-  height: 5.75rem;
-  padding: 0.45rem;
-  border: 1px solid #d6dde4;
-  border-radius: 14px;
-  background: #f6f8fa;
-  box-shadow: 0 10px 22px -12px rgb(0 0 0 / 0.8);
-}
-
-.certification-tuile img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.certification-texte {
-  min-width: 0;
-}
-
-.certification-etat {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.8rem;
-}
-
-.certification-statut {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.15rem 0.65rem;
-  border: 1px solid #2b5a41;
-  border-radius: 999px;
-  background: rgb(69 212 131 / 0.1);
-  color: #9fe7bd;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.certification-statut::before {
-  content: '';
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--led);
-  box-shadow: 0 0 5px var(--led);
-}
-
-.certification-date {
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-}
-
 .certification h3 {
   margin-top: 0.85rem;
   color: #fff;
@@ -1934,45 +1663,10 @@ details[open] .chevron {
   line-height: 1.2;
 }
 
-.certification-organisme {
-  margin-top: 0.35rem;
-  color: var(--texte-doux);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.certification-desc {
-  margin-top: 1rem;
-  color: #c3ccd5;
-  line-height: 1.65;
-}
-
-.certification-lien {
-  display: inline-block;
-  margin-top: 1.25rem;
-  padding-bottom: 0.2rem;
-  border-bottom: 1.5px solid #6b7884;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.certification-lien:hover {
-  border-bottom-color: var(--lien);
-  color: var(--lien);
-}
-
 @media (max-width: 520px) {
   .certification {
     flex-direction: column;
     gap: 1rem;
-  }
-
-  .certification-tuile {
-    width: 4.25rem;
-    height: 4.25rem;
-    padding: 0.3rem;
-    border-radius: 11px;
   }
 }
 
@@ -1990,31 +1684,6 @@ details[open] .chevron {
   box-shadow:
     0 0 0 4px rgb(79 140 240 / 0.08),
     0 10px 20px -12px #000;
-}
-
-/* Petites pastilles d'information (page Le BTS SIO) */
-.pastilles-infos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0 0 2.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.pastilles-infos li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--trait);
-  border-radius: 999px;
-  background: var(--creux);
-  font-size: 0.9375rem;
-}
-
-.pastilles-infos svg {
-  color: #6ea8ff;
 }
 
 /* Flux des années : Année 1 → Année 2 → Diplôme, reliés par un câble */
@@ -2062,14 +1731,6 @@ details[open] .chevron {
   margin-bottom: 0.6rem;
 }
 
-.flux-etape.est-en-cours .flux-noeud {
-  border-color: #2b5a41;
-  color: var(--led);
-  box-shadow:
-    0 0 0 4px rgb(69 212 131 / 0.12),
-    0 0 18px rgb(69 212 131 / 0.35);
-}
-
 .flux-etape.est-a-venir .flux-noeud {
   color: #6b7884;
   box-shadow: none;
@@ -2094,12 +1755,6 @@ details[open] .chevron {
   color: var(--texte-doux);
   font-size: 0.8125rem;
   font-weight: 600;
-}
-
-.est-en-cours .flux-etat {
-  border-color: #2b5a41;
-  background: rgb(69 212 131 / 0.1);
-  color: #9fe7bd;
 }
 
 @media (max-width: 700px) {
@@ -2149,106 +1804,6 @@ details[open] .chevron {
   }
 }
 
-/* Flux de la démarche de veille : 4 étapes reliées */
-.flux-etapes {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: veille;
-}
-
-.flux-etapes li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  gap: 0.3rem;
-  padding: 1.5rem 1rem;
-  border: 1px solid var(--trait);
-  border-radius: 12px;
-  background: var(--creux);
-  text-align: center;
-}
-
-.flux-etapes li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  top: calc(1.5rem + 1.625rem);
-  right: -1rem;
-  width: 1rem;
-  height: 2px;
-  background: #4f8cf0;
-}
-
-.flux-etapes .flux-noeud {
-  margin-bottom: 0.5rem;
-}
-
-.flux-etapes strong {
-  font-size: 1.0625rem;
-}
-
-.flux-etapes span:last-child {
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
-/* Mur de badges (page Certifications) */
-.mur-badges {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.badge-carte {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 0.35rem;
-  padding: 1.5rem 1.1rem 1.4rem;
-  border: 1px solid var(--trait);
-  border-radius: 14px;
-  background: var(--creux);
-  text-align: center;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.badge-carte:hover {
-  border-color: #5d6a77;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .badge-carte:hover {
-    transform: translateY(-3px);
-  }
-}
-
-.badge-tuile {
-  display: grid;
-  place-items: center;
-  width: 7.5rem;
-  height: 7.5rem;
-  margin-bottom: 0.6rem;
-  padding: 0.5rem;
-  border-radius: 18px;
-  background: #f6f8fa;
-  box-shadow: 0 14px 28px -14px #000;
-}
-
-.badge-tuile img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
 .badge-statut {
   display: inline-flex;
   align-items: center;
@@ -2280,34 +1835,6 @@ details[open] .chevron {
 .badge-statut.est-autre::before {
   background: #6ea8ff;
   box-shadow: none;
-}
-
-.badge-carte h3 {
-  margin-top: 0.3rem;
-  font-size: 1.0625rem;
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.badge-date {
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.badge-lien {
-  margin-top: 0.4rem;
-  padding-bottom: 0.1rem;
-  border-bottom: 1.5px solid #6b7884;
-  color: #fff;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.badge-lien:hover {
-  border-bottom-color: var(--lien);
-  color: var(--lien);
 }
 
 /* =========================== Parcours =========================== */
@@ -2397,72 +1924,20 @@ details[open] .chevron {
   color: var(--texte-doux);
 }
 
-.etape-desc {
-  margin-top: 0.5rem;
-}
-
 /* ============================ Veille ============================ */
-.veille-sujet {
-  font-size: 1.3125rem;
-  font-weight: 750;
-  font-stretch: 108%;
+/* Le BTS SIO : l'année en cours est allumée (classe est-${etat} dans Formation.jsx) */
+.flux-etape.est-en-cours .flux-noeud {
+  border-color: #2b5a41;
+  color: var(--led);
+  box-shadow:
+    0 0 0 4px rgb(69 212 131 / 0.12),
+    0 0 18px rgb(69 212 131 / 0.35);
 }
 
-.veille-desc {
-  max-width: 44rem;
-  margin-top: 0.5rem;
-  color: var(--texte-doux);
-}
-
-.veille-bloc {
-  margin-top: 2rem;
-}
-
-.veille-bloc h3 {
-  margin-bottom: 0.75rem;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.veille-sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.articles {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--trait);
-}
-
-.articles li {
-  padding-block: 1.1rem;
-  border-bottom: 1px solid var(--trait);
-}
-
-.article-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
-  color: var(--texte-doux);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.articles h4 {
-  margin: 0.25rem 0 0.35rem;
-  font-size: 1.0625rem;
-  font-weight: 700;
-}
-
-.article-resume {
-  max-width: 60rem;
-  color: var(--texte-doux);
+.est-en-cours .flux-etat {
+  border-color: #2b5a41;
+  background: rgb(69 212 131 / 0.1);
+  color: #9fe7bd;
 }
 
 /* ===================== Barre « Suite » (module 1U) ===================== */
@@ -2589,11 +2064,6 @@ details[open] .chevron {
   font-weight: 700;
 }
 
-.suite-accroche {
-  color: var(--texte-doux);
-  font-size: 0.9375rem;
-}
-
 .suite-progression {
   display: grid;
   justify-items: center;
@@ -2662,86 +2132,7 @@ details[open] .chevron {
 }
 
 /* ===================== Ateliers pratiques (année 1) ===================== */
-.ateliers-bloc {
-  margin-top: 2.75rem;
-}
-
-.ateliers-bloc h3 {
-  font-size: 1.125rem;
-  font-weight: 750;
-}
-
-.ateliers-intro {
-  margin: 0.3rem 0 1rem;
-  color: var(--texte-doux);
-}
-
-.ateliers {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.atelier {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  background: var(--creux);
-}
-
-.atelier .flux-noeud {
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  box-shadow: 0 0 0 3px rgb(79 140 240 / 0.08);
-}
-
-.atelier-texte {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  line-height: 1.25;
-}
-
-.atelier-texte small {
-  color: var(--texte-doux);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.atelier-texte strong {
-  font-weight: 700;
-}
-
-.atelier-etat {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--texte-doux);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ============================ Projets ============================ */
-/* Chaque projet ressemble à une petite fenêtre de navigateur */
-.projets {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .projet {
   display: flex;
   flex-direction: column;
@@ -2883,11 +2274,6 @@ details[open] .chevron {
   font-size: 0.9375rem;
 }
 
-.projets-plus {
-  margin-top: 1.75rem;
-  font-weight: 600;
-}
-
 /* ============================ Contact ============================ */
 .contact-grille {
   display: grid;
@@ -2910,34 +2296,6 @@ details[open] .chevron {
   line-height: 1.15;
   letter-spacing: -0.015em;
   text-wrap: balance;
-}
-
-.contact-sous {
-  margin-top: 0.9rem;
-  color: var(--texte-doux);
-  font-size: 1.0625rem;
-}
-
-/* L'adresse e-mail, mise en avant dans un encart */
-.contact-mail {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 2rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--trait);
-  border-radius: 14px;
-  background: var(--creux);
-  box-shadow: inset 0 2px 12px rgb(0 0 0 / 0.35);
-}
-
-.contact-mail .flux-noeud {
-  flex: none;
-  border-color: #2b5a41;
-  color: var(--led);
-  box-shadow:
-    0 0 0 4px rgb(69 212 131 / 0.1),
-    0 0 18px rgb(69 212 131 / 0.25);
 }
 
 .contact-adresse {
@@ -2974,131 +2332,11 @@ details[open] .chevron {
   color: #9fe7bd;
 }
 
-.contact-infos {
-  margin: 1.75rem 0 0;
-}
-
-/* Le panneau « Me retrouver en ligne » : un port par profil */
-.contact-panneau {
-  --vis: 12px;
-  padding: 1.75rem 1.5rem 1.6rem;
-  border: 1px solid #0e1317;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at var(--vis) var(--vis), #8a95a0 0 2px, #39434d 2.5px 3.8px, transparent 4.2px),
-    radial-gradient(circle at calc(100% - var(--vis)) var(--vis), #8a95a0 0 2px, #39434d 2.5px 3.8px, transparent 4.2px),
-    radial-gradient(circle at var(--vis) calc(100% - var(--vis)), #8a95a0 0 2px, #39434d 2.5px 3.8px, transparent 4.2px),
-    radial-gradient(circle at calc(100% - var(--vis)) calc(100% - var(--vis)), #8a95a0 0 2px, #39434d 2.5px 3.8px, transparent 4.2px),
-    linear-gradient(var(--panneau-haut), var(--panneau-bas));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    0 20px 40px -24px #000;
-}
-
-.contact-panneau-titre {
-  margin-bottom: 1rem;
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-
-.contact-panneau ul {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contact-port {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.8rem 1rem;
-  border: 1px solid #0e1317;
-  border-radius: 10px;
-  background: var(--trou);
-  color: var(--texte);
-  text-decoration: none;
-  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.45);
-  transition: border-color 0.15s, background 0.15s;
-}
-
-.contact-port:hover {
-  border-color: #4f8cf0;
-  background: #131a21;
-}
-
-.contact-port-icone {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid #3a4652;
-  border-radius: 9px;
-  background: linear-gradient(var(--panneau-haut), var(--panneau-bas));
-  color: #6ea8ff;
-}
-
-.contact-port-texte {
-  display: grid;
-  min-width: 0;
-  line-height: 1.3;
-}
-
-.contact-port-texte strong {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.contact-port-texte small {
-  overflow: hidden;
-  color: var(--texte-doux);
-  font-size: 0.8125rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.contact-port-led {
-  flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-left: auto;
-  border-radius: 50%;
-  background: var(--led);
-  box-shadow: 0 0 6px var(--led);
-}
-
-.contact-port-fleche {
-  color: var(--texte-doux);
-  font-size: 1.05rem;
-  transition: transform 0.15s, color 0.15s;
-}
-
-.contact-port:hover .contact-port-fleche {
-  color: #fff;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .contact-port:hover .contact-port-fleche {
-    transform: translate(2px, -2px);
-  }
-}
-
 @media (max-width: 520px) {
-  .contact-mail {
-    padding: 0.9rem 1rem;
-  }
 
   .contact-adresse {
     font-size: 1.0625rem;
     overflow-wrap: normal;
-  }
-
-  .contact-mail .flux-noeud {
-    width: 2.75rem;
-    height: 2.75rem;
   }
 
   .contact-actions .bouton {
@@ -3250,7 +2488,7 @@ a.maq-noeud:focus-visible .maq-rp {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 3rem;
 }
 
 .filtre {
@@ -3326,7 +2564,7 @@ a.maq-noeud:focus-visible .maq-rp {
 }
 
 .mois + .mois {
-  margin-top: 2rem;
+  margin-top: 3.5rem;
 }
 
 .mois-titre {
@@ -3351,18 +2589,6 @@ a.maq-noeud:focus-visible .maq-rp {
   flex: none;
   align-items: center;
   gap: 0.75rem;
-}
-
-.realisation-pastilles {
-  display: inline-flex;
-  gap: 0.25rem;
-}
-
-.realisation-pastilles span {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--c);
 }
 
 .realisation-pdf {
@@ -3390,80 +2616,6 @@ a.maq-noeud:focus-visible .maq-rp {
 }
 
 /* ===================== Le BTS SIO : les épreuves ===================== */
-.epreuves-intro {
-  max-width: 44rem;
-  margin-bottom: 1.25rem;
-  color: var(--texte-doux);
-}
-
-.epreuves {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.epreuve {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.1rem 1.2rem 1.25rem;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  background: var(--creux);
-  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.3);
-}
-
-.epreuve-tete {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.epreuve-code {
-  padding: 0.05rem 0.45rem;
-  border-radius: 2px;
-  background: var(--etiquette);
-  color: var(--etiquette-texte);
-  font-size: 0.9375rem;
-  font-weight: 850;
-  font-stretch: 85%;
-}
-
-.epreuve-forme {
-  color: var(--texte-doux);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.epreuve h4 {
-  font-size: 1.0625rem;
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.epreuve p:not(.epreuve-tete) {
-  color: var(--texte-doux);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.epreuve-lien {
-  margin-top: auto;
-  padding-top: 0.25rem;
-  font-weight: 650;
-}
-
-.epreuves-generales {
-  margin-top: 1rem;
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-}
-
 /* ===================== Easter egg : le terminal caché ===================== */
 .terminal {
   --mono: 'Cascadia Mono', 'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, Consolas, monospace;
@@ -3659,7 +2811,7 @@ a.maq-noeud:focus-visible .maq-rp {
 }
 
 /* ====================== Pages aérées ======================
-   Activé par « aere: true » dans src/pages.js : décor de baie plus discret,
+   Toutes les pages sauf l'accueil (voir App.jsx) : décor de baie plus discret,
    plus d'espace entre les parties, et presque plus de cadres. */
 .baie.est-aeree .rail {
   opacity: 0.35;
@@ -3925,7 +3077,7 @@ a.maq-noeud:focus-visible .maq-rp {
     .apparait {
       animation: apparaitre linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 65%;
+      animation-range: entry 0% entry 5rem;
     }
   }
 
@@ -3973,5 +3125,366 @@ a.maq-noeud:focus-visible .maq-rp {
 @media print {
   .apparait {
     animation: none !important;
+  }
+}
+
+/* ====================== Pages : une idée par bloc ====================== */
+/* Lien seul sous un bloc, ex. « Tableau de synthèse → » */
+.lien-suite {
+  margin-top: 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.est-aeree .sous-titre:not(:first-child) {
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+}
+
+/* Le BTS SIO : les trois épreuves */
+.epreuves {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.epreuve {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  font-size: 1.125rem;
+}
+
+.epreuve strong {
+  color: #fff;
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.epreuve-forme {
+  color: var(--led);
+  font-weight: 700;
+}
+
+/* Ateliers pratiques */
+.ateliers-bloc {
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+}
+
+.ateliers-bloc h3 {
+  margin-bottom: 2rem;
+  font-size: 1.3125rem;
+  font-weight: 750;
+  font-stretch: 110%;
+}
+
+.ateliers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.75rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.atelier {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.atelier .flux-noeud {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.atelier-etat {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compétences : les outils, en simples listes */
+.outils-groupes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 3.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outils-groupes svg {
+  color: #6ea8ff;
+}
+
+.outils-groupes h4 {
+  margin: 0.85rem 0 0.7rem;
+  font-size: 1.0625rem;
+  font-weight: 750;
+}
+
+.outils-groupes ul {
+  margin: 0;
+  padding: 0;
+  color: var(--texte-doux);
+  list-style: none;
+}
+
+/* Certifications : le badge en grand, sans cadre */
+.mur-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: 3rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-carte {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.badge-tuile {
+  display: block;
+  margin-bottom: 0.9rem;
+  padding: 0.6rem;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.badge-tuile img {
+  display: block;
+  width: 9.5rem;
+  height: 9.5rem;
+}
+
+.badge-carte h3 {
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.badge-date {
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+}
+
+.badge-lien {
+  font-weight: 650;
+}
+
+/* Projets : deux grandes cartes */
+.projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Veille : la démarche en quatre icônes reliées, puis les articles à déplier */
+.demarche {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.demarche li {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+
+.demarche li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.125rem;
+  right: 0;
+  left: 3.75rem;
+  height: 2px;
+  background: #3a4652;
+}
+
+.demarche svg {
+  color: #6ea8ff;
+}
+
+.articles {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--trait);
+  list-style: none;
+}
+
+.articles > li {
+  border-bottom: 1px solid var(--trait);
+}
+
+.articles summary {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.6rem 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.articles summary::-webkit-details-marker {
+  display: none;
+}
+
+.articles summary:hover strong {
+  color: var(--lien);
+}
+
+.article-date {
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+}
+
+.article-detail {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
+  padding: 0 0.25rem 2rem;
+  color: var(--texte-doux);
+}
+
+.articles-plus {
+  margin-top: 2rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.veille-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Contact : l'e-mail en grand, puis les profils en lignes */
+.contact-mail {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 2.5rem;
+}
+
+.contact-mail .flux-noeud {
+  flex: none;
+  border-color: #2b5a41;
+  color: var(--led);
+}
+
+.contact-panneau ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--trait);
+  list-style: none;
+}
+
+.contact-port {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 0.25rem;
+  border-bottom: 1px solid var(--trait);
+  color: var(--texte);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.contact-port svg {
+  color: #6ea8ff;
+}
+
+.contact-port:hover strong {
+  color: var(--lien);
+}
+
+.contact-port-fleche {
+  margin-left: auto;
+  color: var(--texte-doux);
+}
+
+@media (max-width: 640px) {
+  .epreuves {
+    grid-template-columns: 1fr;
+  }
+
+  .demarche {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.5rem;
+  }
+
+  .demarche li::after {
+    display: none;
+  }
+
+  .outils-groupes,
+  .mur-badges {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .badge-tuile img {
+    width: 100%;
+    height: auto;
+  }
+
+  .articles summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 1rem;
+  }
+
+  .article-date {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Une fiche qu'on ouvre se déplie en douceur, si le navigateur sait le faire */
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        content-visibility 0.35s allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+    }
   }
 }

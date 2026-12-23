@@ -55,3 +55,8 @@ export function parMois(liste) {
 export function machinesMaquette(maquette) {
   return [...maquette.pareFeu, ...maquette.zones.flatMap((z) => z.machines)]
 }
+
+// Typographie française : un « : » ou un « ? » ne passe jamais seul à la ligne
+export function insecable(texte = '') {
+  return texte.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
+}

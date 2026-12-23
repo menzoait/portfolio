@@ -16,22 +16,14 @@ export default function Certifications() {
       <div className="conteneur">
         <div className="section-tete">
           <h2 className="section-titre">Certifications</h2>
-          <p className="section-intro">
-            En plus des cours : mes badges vérifiés Cisco Networking Academy.{' '}
-            {credly && (
-              <a href={credly} target="_blank" rel="noreferrer">
-                Tous mes badges sur Credly <span aria-hidden="true">↗</span>
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
-            )}
-          </p>
+          <p className="section-intro">Cisco Networking Academy</p>
         </div>
 
         <ul className="mur-badges">
           {certifications.map((c) => {
             const verification = c.lien || c.certificat
             return (
-              <li className="badge-carte" key={c.titre}>
+              <li className="badge-carte apparait" key={c.titre}>
                 <span className="badge-tuile">
                   <img
                     src={c.badge}
@@ -42,9 +34,8 @@ export default function Certifications() {
                     onError={(e) => utiliserSecours(e, c.secours)}
                   />
                 </span>
-                <span className={c.statut === 'Obtenue' ? 'badge-statut' : 'badge-statut est-autre'}>
-                  {c.statut}
-                </span>
+                {/* Le statut ne s'affiche que s'il faut le préciser (« En cours »...) */}
+                {c.statut !== 'Obtenue' && <span className="badge-statut est-autre">{c.statut}</span>}
                 <h3>{c.titre}</h3>
                 {c.date && <p className="badge-date">{c.date}</p>}
                 {verification && (
@@ -57,6 +48,15 @@ export default function Certifications() {
             )
           })}
         </ul>
+
+        {credly && (
+          <p className="lien-suite">
+            <a href={credly} target="_blank" rel="noreferrer">
+              Tous mes badges <span aria-hidden="true">↗</span>
+              <span className="sr-only"> sur Credly (nouvel onglet)</span>
+            </a>
+          </p>
+        )}
       </div>
     </section>
   )

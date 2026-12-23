@@ -12,8 +12,8 @@ Les commentaires du fichier expliquent quoi remplir.
 - Le CV en ligne est `public/cv-menzo-ait-tahar.pdf` (sans téléphone, adresse ni âge).
 - Un autre PDF se place aussi dans `public/`, puis on indique son chemin dans
   `src/data.js` (par exemple `"/tableau-de-synthese.pdf"`).
-- L'ordre de la visite (menu, numéros U01 à U09, barre « Suite » en bas de chaque page
-  et sa phrase d'accroche) se règle dans `src/pages.js`.
+- L'ordre de la visite (menu, numéros U01 à U09, barre « Suite » en bas de chaque page)
+  se règle dans `src/pages.js`.
 - Les styles sont dans `src/index.css` (couleurs, police) et `src/App.css` (mise en page).
 - Chaque section du site est un composant dans `src/components/`.
 

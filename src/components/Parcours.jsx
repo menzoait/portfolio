@@ -14,7 +14,7 @@ function Frise({ titre, icone, etapes }) {
       </h3>
       <ol className="parcours">
         {etapes.map((etape) => (
-          <li className="etape" key={etape.titre + etape.periode}>
+          <li className="etape apparait" key={etape.titre + etape.periode}>
             <p className="etape-periode">{etape.periode}</p>
             <h4>{etape.titre}</h4>
             <p className="etape-lieu">{etape.lieu}</p>
@@ -31,7 +31,6 @@ export default function Parcours() {
       <div className="conteneur">
         <div className="section-tete">
           <h2 className="section-titre">Parcours</h2>
-          <p className="section-intro">Mes études et mes expériences, du lycée à l'alternance.</p>
         </div>
 
         <div className="frises">

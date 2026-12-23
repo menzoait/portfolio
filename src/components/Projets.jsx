@@ -15,14 +15,11 @@ export default function Projets() {
       <div className="conteneur">
         <div className="section-tete">
           <h2 className="section-titre">Projets</h2>
-          <p className="section-intro">
-            En dehors des cours : mes projets web, versionnés avec Git et publiés sur GitHub Pages.
-          </p>
         </div>
 
         <ul className="projets">
           {projets.map((p) => (
-            <li className={p.sisr ? 'projet est-sisr' : 'projet'} key={p.titre}>
+            <li className={p.sisr ? 'projet apparait est-sisr' : 'projet apparait'} key={p.titre}>
               <div className="projet-barre" aria-hidden="true">
                 <span className="projet-points">
                   <span />
@@ -61,10 +58,10 @@ export default function Projets() {
         </ul>
 
         {profil.github && (
-          <p className="projets-plus">
+          <p className="lien-suite">
             <a href={profil.github} target="_blank" rel="noreferrer">
-              Tous mes dépôts sur GitHub <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (nouvel onglet)</span>
+              Tous mes dépôts <span aria-hidden="true">↗</span>
+              <span className="sr-only"> sur GitHub (nouvel onglet)</span>
             </a>
           </p>
         )}

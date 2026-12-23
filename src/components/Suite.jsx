@@ -5,7 +5,7 @@ const numero = (u) => `U${String(u).padStart(2, '0')}`
 
 // Barre en bas de chaque page, comme un module de 1U dans la baie :
 // où on en est dans la visite (un voyant par page), la page d'avant et la suivante.
-// L'ordre et les phrases d'accroche viennent de src/pages.js.
+// L'ordre vient de src/pages.js.
 export default function Suite({ chemin }) {
   const i = visite.findIndex((p) => p.chemin === chemin)
   if (i === -1) return null
@@ -49,13 +49,11 @@ export default function Suite({ chemin }) {
               </span>
               {apres.titre}
             </span>
-            {apres.accroche && <span className="suite-accroche">{apres.accroche}</span>}
           </Lien>
         ) : (
           <Lien vers="/" className="suite-apres">
             <span className="suite-sens">Fin de la visite</span>
             <span className="suite-titre">Revenir à l'accueil</span>
-            <span className="suite-accroche">Merci d'avoir parcouru mon portfolio</span>
           </Lien>
         )}
       </div>

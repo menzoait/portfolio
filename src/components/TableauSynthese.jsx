@@ -16,10 +16,6 @@ export default function TableauSynthese() {
         />
         <div className="section-tete">
           <h2 className="section-titre">Tableau de synthèse</h2>
-          <p className="section-intro">
-            Mes réalisations en formation et en entreprise, et les compétences du bloc 1 que
-            chacune couvre.
-          </p>
         </div>
 
         <div

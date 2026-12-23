@@ -1,70 +1,84 @@
+import { useState } from 'react'
 import { veille } from '../data.js'
+import { insecable } from './outils.js'
 import Icone from './Icone.jsx'
 
-// Page Veille : la démarche en flux, puis le sujet et les articles.
+// Le nombre d'articles visibles avant de cliquer sur « Voir les autres »
+const VISIBLES = 3
+
+// Page Veille : le sujet, la démarche en quatre icônes, puis les articles.
+// Le résumé d'un article s'ouvre quand on clique sur son titre.
 export default function Veille() {
+  const [tout, setTout] = useState(false)
+  const articles = tout ? veille.articles : veille.articles.slice(0, VISIBLES)
+  const reste = veille.articles.length - VISIBLES
+
   return (
     <section className="section" id="veille">
       <div className="conteneur">
         <div className="section-tete">
           <h2 className="section-titre">Veille technologique</h2>
           <p className="section-intro">{veille.sujet}</p>
-          {veille.description && <p className="veille-desc">{veille.description}</p>}
         </div>
 
         {veille.demarche?.length > 0 && (
-          <ol className="flux-etapes">
+          <ol className="demarche" aria-label="Ma démarche">
             {veille.demarche.map((e) => (
               <li key={e.titre}>
-                <span className="flux-noeud" aria-hidden="true">
-                  <Icone nom={e.icone} taille={22} />
-                </span>
-                <strong>{e.titre}</strong>
-                <span>{e.detail}</span>
+                <Icone nom={e.icone} taille={36} />
+                {e.titre}
               </li>
             ))}
           </ol>
         )}
 
-        {veille.articles.length > 0 && (
-          <div className="veille-bloc">
-            <h3>Derniers articles</h3>
+        {articles.length > 0 && (
+          <>
+            <h3 className="sous-titre">Derniers articles</h3>
             <ul className="articles">
-              {veille.articles.map((a) => (
-                <li key={a.url || a.titre}>
-                  <p className="article-meta">
-                    <span>{a.date}</span>
-                    <span>{a.source}</span>
-                  </p>
-                  <h4>
-                    {a.url ? (
-                      <a href={a.url} target="_blank" rel="noreferrer">
-                        {a.titre}
-                      </a>
-                    ) : (
-                      a.titre
-                    )}
-                  </h4>
-                  {a.resume && <p className="article-resume">{a.resume}</p>}
+              {articles.map((a) => (
+                <li className="apparait" key={a.url || a.titre}>
+                  <details>
+                    <summary>
+                      <span className="article-date">{a.date}</span>
+                      <strong>{insecable(a.titre)}</strong>
+                      <span className="chevron" aria-hidden="true" />
+                    </summary>
+                    <div className="article-detail">
+                      <p>{insecable(a.resume)}</p>
+                      {a.url && (
+                        <a href={a.url} target="_blank" rel="noreferrer">
+                          Lire l'article, {a.source} <span aria-hidden="true">↗</span>
+                          <span className="sr-only"> (nouvel onglet)</span>
+                        </a>
+                      )}
+                    </div>
+                  </details>
                 </li>
               ))}
             </ul>
-          </div>
+            {reste > 0 && !tout && (
+              <button type="button" className="bouton articles-plus" onClick={() => setTout(true)}>
+                {reste === 1 ? "Voir l'autre article" : `Voir les ${reste} autres`}
+              </button>
+            )}
+          </>
         )}
 
         {veille.sources.length > 0 && (
-          <div className="veille-bloc">
-            <h3>Mes sources</h3>
+          <>
+            <h3 className="sous-titre">Mes sources</h3>
             <ul className="veille-sources">
               {veille.sources.map((s) => (
                 <li key={s.url}>
                   <a href={s.url} target="_blank" rel="noreferrer">
                     {s.nom}
+                    <span className="sr-only"> (nouvel onglet)</span>
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </>
         )}
       </div>
     </section>

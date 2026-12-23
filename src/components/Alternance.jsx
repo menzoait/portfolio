@@ -109,9 +109,7 @@ export function AlternanceAnnee({ annee = 1 }) {
           <h2 className="section-titre">
             Alternance, {(infos?.titre ?? `année ${annee}`).toLowerCase()}
           </h2>
-          <p className="section-intro">
-            {infos?.periode && <>Ce que je fais sur le terrain, en {infos.periode}.</>}
-          </p>
+          <p className="section-intro">{infos?.periode}</p>
         </div>
 
         {missions.length > 0 ? (

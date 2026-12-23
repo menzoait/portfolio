@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ateliers, competences, formation, maquette } from '../data.js'
-import { machinesMaquette, parMois, trouverCompetence } from './outils.js'
+import { insecable, machinesMaquette, parMois, trouverCompetence } from './outils.js'
 import Icone from './Icone.jsx'
 import FilAriane from './FilAriane.jsx'
 import { realisationsFormation } from './Formation.jsx'
@@ -58,10 +58,7 @@ export default function Realisations({ annee = 1 }) {
           <h2 className="section-titre">
             Formation, {(infos?.titre ?? `année ${annee}`).toLowerCase()}
           </h2>
-          <p className="section-intro">
-            {infos?.periode}
-            {annee === 1 && " : dans l'ordre où je les ai faites, chaque RP enrichit la même maquette, des premiers serveurs à la supervision."}
-          </p>
+          <p className="section-intro">{infos?.periode}</p>
         </div>
 
         {toutes.length > 0 && (
@@ -129,19 +126,13 @@ export default function Realisations({ annee = 1 }) {
         {annee === 1 && ateliers.length > 0 && (
           <div className="ateliers-bloc">
             <h3>Ateliers pratiques</h3>
-            <p className="ateliers-intro">
-              En plus des RP, des parcours guidés validés étape par étape.
-            </p>
             <ul className="ateliers">
               {ateliers.map((a) => (
-                <li className="atelier" key={a.titre}>
+                <li className="atelier apparait" key={a.titre}>
                   <span className="flux-noeud" aria-hidden="true">
                     <Icone nom={a.icone} taille={20} />
                   </span>
-                  <span className="atelier-texte">
-                    <small>{a.type}</small>
-                    <strong>{a.titre}</strong>
-                  </span>
+                  <strong>{a.titre}</strong>
                   <span className="atelier-etat">
                     <span className="maq-led" aria-hidden="true" />
                     {a.niveaux}/{a.niveaux}
@@ -159,7 +150,7 @@ export default function Realisations({ annee = 1 }) {
 
 export function Realisation({ r, ouverte = false }) {
   return (
-    <li className="realisation">
+    <li className="realisation apparait">
       <details open={ouverte || undefined}>
         <summary>
           <span className="realisation-tuile" aria-hidden="true">
@@ -173,28 +164,21 @@ export function Realisation({ r, ouverte = false }) {
           <span className="realisation-entete">
             <h4 className="realisation-titre">
               {r.code && <span className="realisation-code">{r.code}</span>}
-              {r.titre}
+              {insecable(r.titre)}
             </h4>
             <span className="realisation-meta">
-              <span className="realisation-pastilles" aria-hidden="true">
-                {r.competences.map((id) => {
-                  const c = trouverCompetence(id)
-                  return c ? <span key={id} style={{ '--c': c.couleur }} title={c.court} /> : null
-                })}
-              </span>
               {r.lien && (
                 <span className="realisation-pdf">
                   PDF<span className="sr-only"> : compte rendu disponible</span>
                 </span>
               )}
-              <span className="realisation-date">{r.date}</span>
             </span>
           </span>
           <span className="chevron" aria-hidden="true" />
         </summary>
 
         <div className="realisation-detail">
-          <p className="realisation-desc">{r.description}</p>
+          <p className="realisation-desc">{insecable(r.description)}</p>
 
           {r.objectif && (
             <p className="realisation-objectif">
@@ -215,6 +199,10 @@ export function Realisation({ r, ouverte = false }) {
           )}
 
           <dl className="infos">
+            <div>
+              <dt>Date</dt>
+              <dd>{r.date}</dd>
+            </div>
             <div>
               <dt>Contexte</dt>
               <dd>{r.contexte}</dd>

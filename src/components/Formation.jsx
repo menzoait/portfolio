@@ -1,4 +1,4 @@
-import { alternance, formation, realisations } from '../data.js'
+import { formation, realisations } from '../data.js'
 import { parDate } from './outils.js'
 import { Lien } from '../routeur.jsx'
 import FilAriane from './FilAriane.jsx'
@@ -19,25 +19,8 @@ export default function Formation() {
         <FilAriane etapes={[{ titre: 'Formation' }, { titre: 'Le BTS SIO' }]} />
         <div className="section-tete">
           <h2 className="section-titre">Le BTS SIO</h2>
-          <p className="section-intro">Deux ans pour apprendre à monter et sécuriser une infrastructure.</p>
+          <p className="section-intro">Option SISR, {formation.ecole}</p>
         </div>
-
-        <ul className="pastilles-infos">
-          <li>
-            <Icone nom="ecole" taille={18} />
-            {formation.ecole}
-          </li>
-          <li>
-            <Icone nom="reseau" taille={18} />
-            Option SISR
-          </li>
-          {alternance.entreprise && (
-            <li>
-              <Icone nom="entreprise" taille={18} />
-              En alternance
-            </li>
-          )}
-        </ul>
 
         <ol className="flux-annees">
           {formation.annees.map((a, i) => {
@@ -71,28 +54,16 @@ export default function Formation() {
 
         {formation.epreuves?.length > 0 && (
           <>
-            <h3 className="sous-titre">Les épreuves professionnelles</h3>
-            <p className="epreuves-intro">{formation.presentation}</p>
+            <h3 className="sous-titre">Les épreuves</h3>
             <ul className="epreuves">
               {formation.epreuves.map((e) => (
-                <li className="epreuve" key={e.code}>
-                  <p className="epreuve-tete">
-                    <span className="epreuve-code">{e.code}</span>
-                    <span className="epreuve-forme">{e.forme}</span>
-                  </p>
-                  <h4>{e.titre}</h4>
-                  <p>{e.texte}</p>
-                  {e.vers && (
-                    <Lien vers={e.vers} className="epreuve-lien">
-                      {e.lien} <span aria-hidden="true">→</span>
-                    </Lien>
-                  )}
+                <li className="epreuve apparait" key={e.code}>
+                  <strong>{e.code}</strong>
+                  <span className="epreuve-forme">{e.forme}</span>
+                  {e.vers ? <Lien vers={e.vers}>{e.texte}</Lien> : <span>{e.texte}</span>}
                 </li>
               ))}
             </ul>
-            {formation.epreuvesGenerales && (
-              <p className="epreuves-generales">{formation.epreuvesGenerales}</p>
-            )}
           </>
         )}
       </div>
