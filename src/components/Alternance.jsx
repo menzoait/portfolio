@@ -21,10 +21,7 @@ export default function Alternance() {
         <FilAriane etapes={[{ titre: 'Alternance' }, { titre: "L'entreprise" }]} />
         <div className="section-tete">
           <h2 className="section-titre">Alternance</h2>
-          <p className="section-intro">
-            Entre l'école et le terrain, deux ans pour apprendre le métier
-            {alternance.periode && <> ({alternance.periode})</>}.
-          </p>
+          <p className="section-intro">{alternance.poste}</p>
         </div>
 
         {/* La semaine type : un bloc par jour. On ne dit pas quels jours, seulement combien. */}
@@ -33,66 +30,31 @@ export default function Alternance() {
           aria-label="Ma semaine"
           style={{ '--ecole': `${semaine.formation}fr`, '--entreprise': `${semaine.entreprise}fr` }}
         >
-          <Jours n={semaine.formation} lieu={formation.ecole.split(',')[0]} detail="BTS SIO option SISR" />
-          <Jours n={semaine.entreprise} lieu={alternance.entreprise} detail={alternance.poste} terrain />
+          <Jours n={semaine.formation} lieu={formation.ecole.split(',')[0]} />
+          <Jours n={semaine.entreprise} lieu={alternance.entreprise} detail={alternance.direction} terrain />
         </ul>
 
         {/* La mission qui résume le mieux le terrain : le seul bloc encadré de la page */}
         {alternance.aLaUne && (
-          <Lien vers={alternance.aLaUne.vers} className="a-la-une">
-            <span className="a-la-une-chiffre">
-              <strong>{alternance.aLaUne.chiffre}</strong>
-              {alternance.aLaUne.unite}
-            </span>
-            <span className="a-la-une-texte">
-              <strong>{alternance.aLaUne.titre}</strong>
-              <span>{realisations.find((r) => r.titre === alternance.aLaUne.titre)?.description}</span>
-              <span className="a-la-une-suite">
-                Voir mes missions <span aria-hidden="true">→</span>
-              </span>
+          <Lien vers={alternance.aLaUne.vers} className="a-la-une apparait">
+            <strong className="a-la-une-chiffre">{alternance.aLaUne.chiffre}</strong>
+            <span className="a-la-une-texte">{alternance.aLaUne.texte}</span>
+            <span className="a-la-une-fleche" aria-hidden="true">
+              →
             </span>
           </Lien>
         )}
 
-        <div className="alternance-colonnes">
-          <div>
-            <h3 className="sous-titre">Mon quotidien</h3>
-            <ul className="quotidien">
-              {alternance.quotidien.map((q) => (
-                <li key={q.titre}>
-                  <span className="flux-noeud" aria-hidden="true">
-                    <Icone nom={q.icone} taille={22} />
-                  </span>
-                  <div>
-                    <h4>{q.titre}</h4>
-                    <p>{q.texte}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <ul className="quotidien" aria-label="Ce que je fais">
+          {alternance.quotidien.map((q) => (
+            <li key={q.titre} className="apparait">
+              <Icone nom={q.icone} taille={44} />
+              {q.titre}
+            </li>
+          ))}
+        </ul>
 
-          <div>
-            <h3 className="sous-titre">Mon service</h3>
-            {alternance.presentation && <p className="service-texte">{alternance.presentation}</p>}
-            <dl className="service">
-              {[
-                ['Direction', alternance.direction],
-                ['Service', alternance.service],
-                ['Lieu', alternance.lieu],
-              ]
-                .filter(([, valeur]) => valeur)
-                .map(([titre, valeur]) => (
-                  <div key={titre}>
-                    <dt>{titre}</dt>
-                    <dd>{valeur}</dd>
-                  </div>
-                ))}
-            </dl>
-          </div>
-        </div>
-
-        <ul className="annees">
+        <ul className="annees apparait">
           {alternance.annees.map((a, i) => {
             const n = missionsAnnee(i + 1).length
             return (
@@ -119,12 +81,12 @@ function Jours({ n, lieu, detail, terrain }) {
     <li className={terrain ? 'est-terrain' : undefined} style={{ '--jours': n }}>
       <div className="semaine-jours" aria-hidden="true">
         {Array.from({ length: n }, (_, i) => (
-          <span key={i} />
+          <span key={i} style={{ '--i': i }} />
         ))}
       </div>
-      <span className="semaine-duree">{n} jours par semaine</span>
+      <span className="semaine-duree">{n} jours</span>
       <strong>{lieu}</strong>
-      <span className="semaine-detail">{detail}</span>
+      {detail && <span className="semaine-detail">{detail}</span>}
     </li>
   )
 }

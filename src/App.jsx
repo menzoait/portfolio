@@ -35,7 +35,7 @@ export default function App() {
       premierAffichage.current = false
       return
     }
-    window.scrollTo(0, 0)
+    window.scrollTo({ top: 0, behavior: 'instant' })
     zone.current?.focus({ preventScroll: true })
   }, [chemin, cheminDemande, page])
 

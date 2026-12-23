@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 // Petit routeur maison : chaque onglet a sa propre adresse (/realisations, /contact...)
 // sans recharger la page. Firebase renvoie toutes les adresses vers index.html
@@ -14,8 +15,15 @@ export function naviguer(chemin) {
     window.scrollTo(0, 0)
     return
   }
-  window.history.pushState({}, '', chemin)
-  window.dispatchEvent(new PopStateEvent('popstate'))
+  const changer = () => {
+    window.history.pushState({}, '', chemin)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+  }
+  // Fondu entre l'ancienne et la nouvelle page, si le navigateur sait le faire
+  // et si le visiteur n'a pas demandé moins d'animations.
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!document.startViewTransition || calme) changer()
+  else document.startViewTransition(() => flushSync(changer))
 }
 
 // Renvoie l'adresse de la page affichée, et se met à jour quand elle change

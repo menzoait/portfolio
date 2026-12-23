@@ -2637,13 +2637,16 @@ details[open] .chevron {
 
 /* Changement de page en douceur : le nouveau module glisse en place */
 @media (prefers-reduced-motion: no-preference) {
-  main > .accueil,
-  main > .section {
-    animation: module-entree 0.4s ease-out both;
-  }
+  /* Seulement si le navigateur ne sait pas faire la transition de page (voir « Fluidité ») */
+  @supports not (view-transition-name: none) {
+    main > .accueil,
+    main > .section {
+      animation: module-entree 0.4s ease-out both;
+    }
 
-  main > .suite {
-    animation: module-entree 0.4s 0.12s ease-out both;
+    main > .suite {
+      animation: module-entree 0.4s 0.12s ease-out both;
+    }
   }
 
   .suite-voyants li.est-ici {
@@ -3747,13 +3750,13 @@ a.maq-noeud:focus-visible .maq-rp {
 /* La mission à la une : le seul cadre de la page */
 .a-la-une {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(1.5rem, 5vw, 4rem);
-  margin-block: clamp(4rem, 8vw, 6rem);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-block: clamp(4.5rem, 9vw, 7rem);
   padding: clamp(1.75rem, 4vw, 3rem);
   border: 1px solid #2b5a41;
-  border-radius: 14px;
+  border-radius: 18px;
   background: rgb(69 212 131 / 0.07);
   color: var(--texte);
   text-decoration: none;
@@ -3762,54 +3765,36 @@ a.maq-noeud:focus-visible .maq-rp {
 .a-la-une:hover,
 .a-la-une:focus-visible {
   border-color: var(--led);
-  background: rgb(69 212 131 / 0.11);
+  background: rgb(69 212 131 / 0.12);
 }
 
 .a-la-une-chiffre {
-  color: #bdebd0;
-  font-weight: 600;
-}
-
-.a-la-une-chiffre strong {
-  display: block;
   color: #fff;
-  font-size: clamp(4rem, 9vw, 6.5rem);
+  font-size: clamp(4.5rem, 12vw, 8.5rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
 }
 
 .a-la-une-texte {
-  display: grid;
-  gap: 0.75rem;
-  max-width: 34rem;
-}
-
-.a-la-une-texte > strong {
-  font-size: 1.375rem;
+  max-width: 17ch;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 600;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
-.a-la-une-texte > span {
-  color: var(--texte-doux);
-}
-
-.a-la-une-texte > .a-la-une-suite {
-  margin-top: 0.25rem;
+.a-la-une-fleche {
   color: var(--led);
-  font-weight: 650;
+  font-size: 2.25rem;
+  line-height: 1;
 }
 
-/* Mon quotidien à gauche, mon service à droite */
-.alternance-colonnes {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(3rem, 8vw, 7rem);
-}
-
+/* Ce que je fais : une icône, quelques mots */
 .quotidien {
   display: grid;
-  gap: 2.25rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3817,35 +3802,14 @@ a.maq-noeud:focus-visible .maq-rp {
 
 .quotidien li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.35rem;
+  gap: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.quotidien h4 {
-  margin: 0.15rem 0 0.4rem;
-  font-size: 1.125rem;
-  font-weight: 750;
-}
-
-.quotidien p,
-.service-texte {
-  color: var(--texte-doux);
-}
-
-.service {
-  display: grid;
-  gap: 1.35rem;
-  margin: 2rem 0 0;
-}
-
-.service dt {
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-}
-
-.service dd {
-  margin: 0.1rem 0 0;
-  font-weight: 600;
+.quotidien svg {
+  color: #6ea8ff;
 }
 
 /* Les deux années : deux lignes, sans cadre */
@@ -3908,12 +3872,106 @@ a.maq-noeud:focus-visible .maq-rp {
     margin-bottom: 1rem;
   }
 
-  .a-la-une,
-  .alternance-colonnes {
-    grid-template-columns: 1fr;
+  .a-la-une {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem;
   }
 
-  .alternance-colonnes {
-    gap: 4rem;
+  .a-la-une-chiffre {
+    grid-column: 1 / -1;
+  }
+
+  .quotidien {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .quotidien li {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+}
+
+/* ====================== Fluidité ======================
+   Rien ne bouge si le visiteur a demandé moins d'animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Les jours se remplissent l'un après l'autre, l'école puis l'entreprise */
+  .semaine-jours span {
+    transform-origin: left;
+    animation: remplir 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    animation-delay: calc(0.15s + var(--i) * 0.12s);
+  }
+
+  .est-terrain .semaine-jours span {
+    animation-delay: calc(0.4s + var(--i) * 0.12s);
+  }
+
+  .a-la-une {
+    transition: border-color 0.25s, background-color 0.25s;
+  }
+
+  .a-la-une-fleche {
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .a-la-une:hover .a-la-une-fleche,
+  .a-la-une:focus-visible .a-la-une-fleche {
+    transform: translateX(0.5rem);
+  }
+
+  /* Les blocs montent en douceur pendant qu'on fait défiler la page.
+     Un navigateur qui ne connaît pas view() les affiche normalement. */
+  @supports (animation-timeline: view()) {
+    .apparait {
+      animation: apparaitre linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+
+  /* Changement de page : l'ancienne s'efface, la nouvelle arrive. L'en-tête ne bouge pas. */
+  .entete {
+    view-transition-name: entete;
+  }
+
+  ::view-transition-old(root) {
+    animation: 0.16s ease-in both page-sort;
+  }
+
+  ::view-transition-new(root) {
+    animation: 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both page-entre;
+  }
+}
+
+@keyframes remplir {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes page-sort {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-entre {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+/* À l'impression, tout est visible sans défiler */
+@media print {
+  .apparait {
+    animation: none !important;
   }
 }

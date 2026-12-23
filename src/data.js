@@ -730,34 +730,20 @@ export const alternance = {
   lieu: "Cergy",
   poste: "Technicien systèmes et réseaux en alternance",
   direction: "Direction de l'Éducation et des Collèges",
-  service: "Développement et Stratégie Numérique",
+  service: "Développement et Stratégie Numérique", // pas affiché, à garder pour l'oral
   periode: "2026 – 2028",
   // La semaine : le nombre de jours à l'école et en entreprise
   semaine: { formation: 2, entreprise: 3 },
-  presentation: "Le Département est notamment chargé des collèges du Val-d'Oise.",
-  // « Mon quotidien » : un paragraphe par type d'activité (icônes : voir Icone.jsx)
+  // Ce que je fais, en trois mots chacun (icônes : voir Icone.jsx)
   quotidien: [
-    {
-      titre: "Dans les collèges",
-      icone: "lieu",
-      texte: "Je me déplace dans différents collèges du Val-d'Oise pour intervenir sur place.",
-    },
-    {
-      titre: "Au bureau, les PC",
-      icone: "ecran",
-      texte: "Je prépare les postes par masterisation : une même image système installée sur chacun.",
-    },
-    {
-      titre: "Au bureau, les iPad",
-      icone: "tablette",
-      texte: "Je participe à la gestion de la flotte d'iPad des collèges avec Jamf School.",
-    },
+    { titre: "Intervenir dans les collèges", icone: "lieu" },
+    { titre: "Masteriser les PC", icone: "ecran" },
+    { titre: "Gérer les iPad", icone: "tablette" },
   ],
-  // Mission mise en avant : "titre" doit être celui d'une mission de "realisations"
+  // La mission mise en avant : un chiffre et une phrase
   aLaUne: {
     chiffre: "700",
-    unite: "iPad environ",
-    titre: "Préparation des iPad d'un collège qui ferme",
+    texte: "iPad environ, à préparer pour un collège qui ferme",
     vers: "/alternance/annee-1",
   },
   // Les missions de chaque année sont les réalisations dont le "cadre" vaut "pro1" ou "pro2".
