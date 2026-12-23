@@ -21,6 +21,7 @@ const avecAlternance = Boolean(alternance.entreprise)
 //   u        : le numéro du module dans la baie (U01, U02...)
 //   accroche : la phrase qui donne envie d'ouvrir la page, dans la barre « Suite »
 //   visite   : false pour sortir la page de la visite (par exemple une année encore vide)
+//   aere     : true pour la présentation aérée (décor discret, plus d'espace)
 //   props    : les réglages passés au composant (par exemple l'année)
 export const pages = [
   { chemin: '/', titre: 'Accueil', u: 1, Composant: Accueil, accroche: "Qui je suis, en un coup d'œil" },
@@ -62,6 +63,7 @@ export const pages = [
           titre: 'Alternance',
           u: 4,
           Composant: Alternance,
+          aere: true,
           accroche: `Le terrain : ${alternance.entreprise}`,
         },
         {

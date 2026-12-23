@@ -575,104 +575,6 @@ main > * {
   margin: 0;
 }
 
-/* Page Alternance : la fiche du service, sous le flux école ⇄ entreprise */
-.fiche-entreprise {
-  max-width: 50rem;
-  margin-top: 2rem;
-}
-
-.fiche-entreprise .infos > div {
-  grid-template-columns: 6.5rem 1fr;
-}
-
-.fiche-titre {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.9rem;
-  font-size: 1.0625rem;
-  font-weight: 750;
-}
-
-.fiche-texte {
-  margin-bottom: 1rem;
-  color: var(--texte-doux);
-}
-
-/* Cartes qui mènent vers une sous-page (années, tableau de synthèse) */
-.cartes-liens {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: 0.75rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.carte-lien {
-  display: grid;
-  gap: 0.2rem;
-  height: 100%;
-  padding: 1.25rem 1.35rem;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  background: var(--creux);
-  color: var(--texte);
-  text-decoration: none;
-  transition: border-color 0.15s, background 0.15s;
-}
-
-.carte-lien:hover {
-  border-color: #5d6a77;
-  background: var(--survol);
-}
-
-.carte-lien-titre {
-  font-size: 1.1875rem;
-  font-weight: 750;
-  font-stretch: 106%;
-}
-
-.carte-lien-detail {
-  color: var(--texte-doux);
-  font-size: 0.9375rem;
-}
-
-.carte-lien-compte {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.75rem;
-  padding: 0.15rem 0.65rem;
-  border: 1px solid #2b5a41;
-  border-radius: 999px;
-  background: rgb(69 212 131 / 0.1);
-  color: #9fe7bd;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.carte-lien-compte::before {
-  content: '';
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--led);
-  box-shadow: 0 0 5px var(--led);
-}
-
-.carte-lien-compte.est-vide {
-  border-color: var(--trait);
-  background: none;
-  color: var(--texte-doux);
-}
-
-.carte-lien-compte.est-vide::before {
-  background: #5d6a77;
-  box-shadow: none;
-}
-
 /* Liens vers les pages voisines, en bas d'une page */
 .liens-suite {
   display: flex;
@@ -2247,148 +2149,6 @@ details[open] .chevron {
   }
 }
 
-/* Flux de l'alternance : école ⇄ entreprise, un paquet circule sur le câble */
-.flux-alternance {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(4rem, 0.8fr) minmax(0, 1fr);
-  align-items: start;
-  max-width: 50rem;
-  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--trait);
-  border-radius: 14px;
-  background: var(--creux);
-  box-shadow: inset 0 2px 12px rgb(0 0 0 / 0.35);
-}
-
-.flux-pole {
-  display: grid;
-  justify-items: center;
-  gap: 0.3rem;
-  text-align: center;
-}
-
-.flux-pole .flux-noeud {
-  margin-bottom: 0.5rem;
-}
-
-.flux-pole.est-entreprise .flux-noeud {
-  border-color: #2b5a41;
-  color: var(--led);
-  box-shadow:
-    0 0 0 4px rgb(69 212 131 / 0.12),
-    0 0 18px rgb(69 212 131 / 0.3);
-}
-
-.flux-pole strong {
-  font-size: 1.0625rem;
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.flux-pole span:last-child {
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
-
-.flux-liaison {
-  align-self: start;
-  margin-top: 1.625rem;
-}
-
-.flux-cable {
-  position: relative;
-  display: block;
-  height: 3px;
-  border-radius: 2px;
-  background: repeating-linear-gradient(90deg, #4f8cf0 0 10px, transparent 10px 16px);
-  opacity: 0.8;
-}
-
-.flux-paquet {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-top: -0.35rem;
-  border-radius: 50%;
-  background: var(--led);
-  box-shadow: 0 0 10px var(--led);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .flux-paquet {
-    animation: aller-retour 3.2s ease-in-out infinite;
-  }
-}
-
-@keyframes aller-retour {
-  0%,
-  100% {
-    left: 0;
-  }
-
-  50% {
-    left: calc(100% - 0.7rem);
-  }
-}
-
-.flux-legende {
-  max-width: 50rem;
-  margin-top: 0.85rem;
-  color: var(--texte-doux);
-  font-size: 0.9375rem;
-  text-align: center;
-}
-
-.flux-alternance + .flux-legende + .cartes-liens {
-  margin-top: 2.5rem;
-}
-
-@media (max-width: 600px) {
-  .flux-alternance {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-
-  .flux-liaison {
-    justify-self: center;
-    width: 3px;
-    height: 3.5rem;
-    margin: 0.5rem 0;
-  }
-
-  .flux-cable {
-    width: 3px;
-    height: 100%;
-    background: repeating-linear-gradient(#4f8cf0 0 10px, transparent 10px 16px);
-  }
-
-  .flux-paquet {
-    top: 0;
-    left: 50%;
-    margin: 0 0 0 -0.35rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .flux-paquet {
-      animation-name: monte-descend;
-    }
-  }
-}
-
-@keyframes monte-descend {
-  0%,
-  100% {
-    top: 0;
-  }
-
-  50% {
-    top: calc(100% - 0.7rem);
-  }
-}
-
 /* Flux de la démarche de veille : 4 étapes reliées */
 .flux-etapes {
   position: relative;
@@ -3895,45 +3655,105 @@ a.maq-noeud:focus-visible .maq-rp {
   }
 }
 
-/* ============ Alternance : semaine type, mission à la une, quotidien ============ */
+/* ====================== Pages aérées ======================
+   Activé par « aere: true » dans src/pages.js : décor de baie plus discret,
+   plus d'espace entre les parties, et presque plus de cadres. */
+.baie.est-aeree .rail {
+  opacity: 0.35;
+}
+
+.est-aeree .section {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  background: linear-gradient(var(--module-haut), var(--module-bas));
+}
+
+.est-aeree .section-tete {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.est-aeree .section-intro {
+  margin-top: 1.4rem;
+  font-size: 1.1875rem;
+}
+
+.est-aeree .sous-titre {
+  margin: 0 0 2rem;
+}
+
+@media (max-width: 640px) {
+  .baie.est-aeree {
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+    margin-top: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .est-aeree main {
+    padding-inline: 0;
+  }
+}
+
+/* ====================== Page Alternance ====================== */
+/* La semaine : un bloc par jour, l'école en bleu, l'entreprise en vert */
 .semaine {
-  max-width: 50rem;
-  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: var(--ecole) var(--entreprise);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.semaine > li {
+  --c: #4f8cf0;
+}
+
+.semaine > .est-terrain {
+  --c: var(--led);
 }
 
 .semaine-jours {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.35rem;
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .semaine-jours span {
-  height: 0.6rem;
-  border-radius: 3px;
-  background: #4f8cf0;
+  flex: 1;
+  height: 0.75rem;
+  border-radius: 4px;
+  background: var(--c);
 }
 
-.semaine-jours .est-terrain {
-  background: var(--led);
+.semaine-duree {
+  color: color-mix(in srgb, var(--c) 75%, #fff);
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
-.semaine p {
-  margin-top: 0.6rem;
+.semaine strong {
+  display: block;
+  margin: 0.3rem 0 0.2rem;
+  font-size: 1.25rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.semaine-detail {
   color: var(--texte-doux);
   font-size: 0.9375rem;
-  text-align: center;
 }
 
+/* La mission à la une : le seul cadre de la page */
 .a-la-une {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 1.75rem;
-  max-width: 50rem;
-  margin-top: 2rem;
-  padding: 1.4rem 1.6rem;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  margin-block: clamp(4rem, 8vw, 6rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
   border: 1px solid #2b5a41;
-  border-radius: 12px;
+  border-radius: 14px;
   background: rgb(69 212 131 / 0.07);
   color: var(--texte);
   text-decoration: none;
@@ -3947,76 +3767,153 @@ a.maq-noeud:focus-visible .maq-rp {
 
 .a-la-une-chiffre {
   color: #bdebd0;
-  font-size: 0.875rem;
   font-weight: 600;
-  text-align: center;
 }
 
 .a-la-une-chiffre strong {
   display: block;
   color: #fff;
-  font-size: 3rem;
+  font-size: clamp(4rem, 9vw, 6.5rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 
 .a-la-une-texte {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.75rem;
+  max-width: 34rem;
 }
 
 .a-la-une-texte > strong {
-  font-size: 1.0625rem;
-  line-height: 1.3;
+  font-size: 1.375rem;
+  line-height: 1.25;
 }
 
 .a-la-une-texte > span {
   color: var(--texte-doux);
-  font-size: 0.9375rem;
-  line-height: 1.55;
 }
 
 .a-la-une-texte > .a-la-une-suite {
+  margin-top: 0.25rem;
   color: var(--led);
   font-weight: 650;
 }
 
+/* Mon quotidien à gauche, mon service à droite */
+.alternance-colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(3rem, 8vw, 7rem);
+}
+
 .quotidien {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 0.75rem;
-  max-width: 50rem;
+  gap: 2.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .quotidien li {
-  padding: 1.1rem 1.2rem 1.25rem;
-  border: 1px solid var(--trait);
-  border-radius: 10px;
-  background: var(--creux);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.35rem;
 }
 
 .quotidien h4 {
-  margin: 0.8rem 0 0.35rem;
-  font-size: 1rem;
+  margin: 0.15rem 0 0.4rem;
+  font-size: 1.125rem;
   font-weight: 750;
 }
 
-.quotidien p {
+.quotidien p,
+.service-texte {
   color: var(--texte-doux);
-  font-size: 0.9375rem;
-  line-height: 1.55;
 }
 
-@media (max-width: 600px) {
-  .a-la-une {
+.service {
+  display: grid;
+  gap: 1.35rem;
+  margin: 2rem 0 0;
+}
+
+.service dt {
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+}
+
+.service dd {
+  margin: 0.1rem 0 0;
+  font-weight: 600;
+}
+
+/* Les deux années : deux lignes, sans cadre */
+.annees {
+  margin: clamp(4rem, 8vw, 6rem) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--trait);
+  list-style: none;
+}
+
+.annees li {
+  border-bottom: 1px solid var(--trait);
+}
+
+.annee {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding: 1.5rem 0;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.annee strong {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.annee span {
+  color: var(--texte-doux);
+}
+
+.annee .annee-missions {
+  margin-left: auto;
+  color: var(--led);
+  font-weight: 650;
+}
+
+.annee .annee-missions.est-vide {
+  color: var(--texte-doux);
+  font-weight: 500;
+}
+
+.annee:hover strong,
+.annee:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 760px) {
+  .semaine {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 2.25rem;
   }
 
-  .a-la-une-chiffre {
-    text-align: left;
+  /* Chaque jour garde la même largeur : 2 blocs sur 5, puis 3 blocs sur 5 */
+  .semaine-jours {
+    width: calc(var(--jours) * 20%);
+    margin-bottom: 1rem;
+  }
+
+  .a-la-une,
+  .alternance-colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .alternance-colonnes {
+    gap: 4rem;
   }
 }

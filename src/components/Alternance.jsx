@@ -13,6 +13,7 @@ export function missionsAnnee(annee) {
 // Page « Alternance » : l'entreprise et le poste, puis un accès à chaque année.
 export default function Alternance() {
   if (!alternance.entreprise) return null
+  const { semaine } = alternance
 
   return (
     <section className="section" id="alternance">
@@ -20,53 +21,23 @@ export default function Alternance() {
         <FilAriane etapes={[{ titre: 'Alternance' }, { titre: "L'entreprise" }]} />
         <div className="section-tete">
           <h2 className="section-titre">Alternance</h2>
-          <p className="section-intro">Entre l'école et le terrain, deux ans pour apprendre le métier.</p>
+          <p className="section-intro">
+            Entre l'école et le terrain, deux ans pour apprendre le métier
+            {alternance.periode && <> ({alternance.periode})</>}.
+          </p>
         </div>
-
-        {/* Le flux de l'alternance : l'école et l'entreprise, reliées par un câble */}
-        <div className="flux-alternance">
-          <div className="flux-pole">
-            <span className="flux-noeud" aria-hidden="true">
-              <Icone nom="ecole" taille={24} />
-            </span>
-            <strong>{formation.ecole.split(',')[0]}</strong>
-            <span>BTS SIO SISR</span>
-          </div>
-
-          <div className="flux-liaison" aria-hidden="true">
-            <span className="flux-cable">
-              <span className="flux-paquet" />
-            </span>
-          </div>
-
-          <div className="flux-pole est-entreprise">
-            <span className="flux-noeud" aria-hidden="true">
-              <Icone nom="entreprise" taille={24} />
-            </span>
-            <strong>{alternance.entreprise}</strong>
-            <span>{alternance.poste}</span>
-          </div>
-        </div>
-        <p className="flux-legende">
-          {alternance.periode && <>Alternance {alternance.periode}</>}
-        </p>
 
         {/* La semaine type : un bloc par jour. On ne dit pas quels jours, seulement combien. */}
-        {alternance.semaine && (
-          <div className="semaine">
-            <div className="semaine-jours" aria-hidden="true">
-              {Array.from({ length: alternance.semaine.formation }, (_, i) => (
-                <span className="est-ecole" key={`f${i}`} />
-              ))}
-              {Array.from({ length: alternance.semaine.entreprise }, (_, i) => (
-                <span className="est-terrain" key={`e${i}`} />
-              ))}
-            </div>
-            <p>Chaque semaine : {alternance.rythme}</p>
-          </div>
-        )}
+        <ul
+          className="semaine"
+          aria-label="Ma semaine"
+          style={{ '--ecole': `${semaine.formation}fr`, '--entreprise': `${semaine.entreprise}fr` }}
+        >
+          <Jours n={semaine.formation} lieu={formation.ecole.split(',')[0]} detail="BTS SIO option SISR" />
+          <Jours n={semaine.entreprise} lieu={alternance.entreprise} detail={alternance.poste} terrain />
+        </ul>
 
-        {/* La mission qui résume le mieux le terrain */}
+        {/* La mission qui résume le mieux le terrain : le seul bloc encadré de la page */}
         {alternance.aLaUne && (
           <Lien vers={alternance.aLaUne.vers} className="a-la-une">
             <span className="a-la-une-chiffre">
@@ -83,60 +54,54 @@ export default function Alternance() {
           </Lien>
         )}
 
-        {alternance.quotidien?.length > 0 && (
-          <>
+        <div className="alternance-colonnes">
+          <div>
             <h3 className="sous-titre">Mon quotidien</h3>
             <ul className="quotidien">
               {alternance.quotidien.map((q) => (
                 <li key={q.titre}>
                   <span className="flux-noeud" aria-hidden="true">
-                    <Icone nom={q.icone} taille={20} />
+                    <Icone nom={q.icone} taille={22} />
                   </span>
-                  <h4>{q.titre}</h4>
-                  <p>{q.texte}</p>
+                  <div>
+                    <h4>{q.titre}</h4>
+                    <p>{q.texte}</p>
+                  </div>
                 </li>
               ))}
             </ul>
-          </>
-        )}
+          </div>
 
-        {/* Où je travaille : la direction, le service et le poste */}
-        <div className="fiche fiche-entreprise">
-          <h3 className="fiche-titre">
-            <span className="outils-icone" aria-hidden="true">
-              <Icone nom="entreprise" taille={20} />
-            </span>
-            Mon service
-          </h3>
-          {alternance.presentation && <p className="fiche-texte">{alternance.presentation}</p>}
-          <dl className="infos">
-            {[
-              ['Direction', alternance.direction],
-              ['Service', alternance.service],
-              ['Lieu', alternance.lieu],
-              ['Poste', alternance.poste],
-              ['Mon rôle', alternance.role],
-            ]
-              .filter(([, valeur]) => valeur)
-              .map(([titre, valeur]) => (
-                <div key={titre}>
-                  <dt>{titre}</dt>
-                  <dd>{valeur}</dd>
-                </div>
-              ))}
-          </dl>
+          <div>
+            <h3 className="sous-titre">Mon service</h3>
+            {alternance.presentation && <p className="service-texte">{alternance.presentation}</p>}
+            <dl className="service">
+              {[
+                ['Direction', alternance.direction],
+                ['Service', alternance.service],
+                ['Lieu', alternance.lieu],
+              ]
+                .filter(([, valeur]) => valeur)
+                .map(([titre, valeur]) => (
+                  <div key={titre}>
+                    <dt>{titre}</dt>
+                    <dd>{valeur}</dd>
+                  </div>
+                ))}
+            </dl>
+          </div>
         </div>
 
-        <ul className="cartes-liens">
+        <ul className="annees">
           {alternance.annees.map((a, i) => {
             const n = missionsAnnee(i + 1).length
             return (
               <li key={a.cadre}>
-                <Lien vers={`/alternance/annee-${i + 1}`} className="carte-lien">
-                  <span className="carte-lien-titre">{a.titre}</span>
-                  <span className="carte-lien-detail">{a.periode}</span>
-                  <span className={n ? 'carte-lien-compte' : 'carte-lien-compte est-vide'}>
-                    {n ? `${n} mission${n > 1 ? 's' : ''}` : 'À venir'}
+                <Lien vers={`/alternance/annee-${i + 1}`} className="annee">
+                  <strong>{a.titre}</strong>
+                  <span>{a.periode}</span>
+                  <span className={n ? 'annee-missions' : 'annee-missions est-vide'}>
+                    {n ? `${n} mission${n > 1 ? 's' : ''}` : 'À venir'} <span aria-hidden="true">→</span>
                   </span>
                 </Lien>
               </li>
@@ -145,6 +110,22 @@ export default function Alternance() {
         </ul>
       </div>
     </section>
+  )
+}
+
+// Une partie de la semaine : ses jours, puis le lieu en dessous
+function Jours({ n, lieu, detail, terrain }) {
+  return (
+    <li className={terrain ? 'est-terrain' : undefined} style={{ '--jours': n }}>
+      <div className="semaine-jours" aria-hidden="true">
+        {Array.from({ length: n }, (_, i) => (
+          <span key={i} />
+        ))}
+      </div>
+      <span className="semaine-duree">{n} jours par semaine</span>
+      <strong>{lieu}</strong>
+      <span className="semaine-detail">{detail}</span>
+    </li>
   )
 }
 

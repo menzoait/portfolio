@@ -732,14 +732,10 @@ export const alternance = {
   direction: "Direction de l'Éducation et des Collèges",
   service: "Développement et Stratégie Numérique",
   periode: "2026 – 2028",
-  rythme: "2 jours en formation, 3 jours en entreprise", // laisse "" pour masquer
-  // La semaine en chiffres, pour le petit schéma des 5 jours sous le flux
+  // La semaine : le nombre de jours à l'école et en entreprise
   semaine: { formation: 2, entreprise: 3 },
   presentation: "Le Département est notamment chargé des collèges du Val-d'Oise.",
-  // Ton quotidien en 2 ou 3 phrases (ce que fait ton service, ce que tu gères, avec qui).
-  // Laisse "" pour masquer la ligne « Mon rôle » sur la page Alternance.
-  role: "J'interviens dans les collèges du département et je prépare le matériel au bureau : masterisation des PC et gestion des iPad.",
-  // « Mon quotidien » : une carte par type d'activité (icônes : voir Icone.jsx)
+  // « Mon quotidien » : un paragraphe par type d'activité (icônes : voir Icone.jsx)
   quotidien: [
     {
       titre: "Dans les collèges",

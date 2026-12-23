@@ -45,7 +45,7 @@ export default function App() {
         Aller au contenu
       </a>
       <Entete cheminActif={chemin} />
-      <div className="baie">
+      <div className={page?.aere ? 'baie est-aeree' : 'baie'}>
         <span className="rail" aria-hidden="true" />
         <main
           id="contenu"
